@@ -1,24 +1,22 @@
-This is free and unencumbered software released into the public domain.
+Copyright and licensing
 
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
+Artwork, photographs of artwork, scrapbook images, and writings by
+LaVere Hutchings in this repository are copyrighted by the heirs of
+LaVere Hutchings. All rights reserved. No license is granted to copy,
+modify, distribute, or use these works, including for training
+machine learning or AI models, without written permission.
 
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
+Site text and research content: Copyright (c) 2026 Richard Hundhausen.
+All rights reserved.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+Site code (Hugo templates, layouts, CSS, scripts, and tools) is
+released under the MIT License:
 
-For more information, please refer to <https://unlicense.org>
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the site code to deal in it without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies, subject to the following
+condition: this notice shall be included in all copies or substantial
+portions of the site code.
+
+THE SITE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
