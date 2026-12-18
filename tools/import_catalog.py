@@ -1,7 +1,7 @@
 """Import the internet artwork catalog into the Hugo site.
 
-Reads research/internet/artwork.md (written by the artwork-search job) and the
-images beside it, and creates one page bundle per work:
+Reads research/internet/batch1/batch1.md (round 1 of the artwork search) and
+the images beside it, and creates one page bundle per work:
 
   content/works/<slug>/index.md      front matter built from the catalog
   content/works/<slug>/painting.jpg  the cleanest available image
@@ -28,7 +28,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-CATALOG = ROOT / "research" / "internet" / "artwork.md"
+CATALOG = ROOT / "research" / "internet" / "batch1" / "batch1.md"
 IMAGES = CATALOG.parent
 WORKS = ROOT / "content" / "works"
 BOOKS = ROOT / "assets" / "images" / "books"

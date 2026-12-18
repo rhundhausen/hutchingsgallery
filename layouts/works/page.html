@@ -45,13 +45,13 @@
       {{ with .Params.edition }}<dt>Prints</dt><dd>{{ . }}</dd>{{ end }}
       {{ with .Params.published_in }}<dt>Reproduced in</dt><dd>{{ . }}{{ with $.Params.published_page }}, p. {{ . }}{{ end }}</dd>{{ end }}
       {{- if eq .Params.source "internet" }}
-      <dt>Image</dt><dd>{{ with .Params.image_page }}<a href="{{ . }}" rel="noopener">{{ $.Params.image_source }}</a>{{ else }}{{ .Params.image_source }}{{ end }}</dd>
-      {{- with .Params.also_seen }}<dt>Also listed at</dt><dd>{{ range $i, $e := . }}{{ if $i }}, {{ end }}<a href="{{ $e.page }}" rel="noopener">{{ $e.site }}</a>{{ end }}</dd>{{ end }}
+      <dt>Image</dt><dd>{{ with .Params.image_page }}<a href="{{ . }}" rel="noopener">{{ $.Params.image_source }}</a>{{ else }}{{ .Params.image_source }}{{ end }}{{ with .Params.image_note }}. {{ . }}{{ end }}</dd>
       {{- else if eq .Params.source "family" }}
       <dt>Image</dt><dd>Scanned from the original in the family's collection</dd>
       {{- else }}
       <dt>Image</dt><dd>Scanned from the family's copy of the publication</dd>
       {{- end }}
+      {{- with .Params.also_seen }}<dt>Also listed at</dt><dd>{{ range $i, $e := . }}{{ if $i }}, {{ end }}<a href="{{ $e.page }}" rel="noopener">{{ $e.site }}</a>{{ end }}</dd>{{ end }}
       {{ with .Params.catalog_id }}<dt>Catalog no.</dt><dd>{{ . }}</dd>{{ end }}
     </dl>
   </aside>

@@ -1,15 +1,19 @@
 ---
-title: "Banty Rooster"
+title: Banty Rooster
 catalog_id: LH-0019
-medium: "Transparent watercolor"
-size: "14½ x 22 in"
-edition: "Also issued as a limited-edition print by Haddad Fine Arts, Anaheim"
-subjects: ["Figures & Flowers"]
+medium: Transparent watercolor
+size: 14½ x 22 in
+edition: Also issued as a limited-edition print by Haddad Fine Arts, Anaheim
+subjects:
+- Figures & Flowers
 source: scan
-published_in: "Art West, March/April 1985"
+published_in: Art West, March/April 1985
 published_page: 44
 featured: true
 weight: 6
+also_seen:
+- site: eBay
+  page: https://www.ebay.com/itm/137713919993
 ---
 
 {{< in-his-words >}}

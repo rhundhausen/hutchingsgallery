@@ -14,3 +14,5 @@ weight: 1
 {{< in-his-words >}}
 A little house in nearby Coulterville, a leftover from an earlier day. "I want to comment on the importance of edges. You don't just draw the edge of a fence post or a roof; you caress it."
 {{< /in-his-words >}}
+
+He painted the same house again, from almost the same spot, in [Old House, Coulterville](/works/old-house-coulterville/).

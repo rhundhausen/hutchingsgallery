@@ -52,11 +52,17 @@ Works with `watermark: true` show a notice asking anyone with a clean photograph
 
 ## Tools
 
-Python 3 with Pillow, PyMuPDF and PyYAML (`pip install pillow pymupdf pyyaml`).
+Python 3 with Pillow, PyMuPDF, PyYAML, NumPy and OpenCV
+(`pip install pillow pymupdf pyyaml numpy opencv-python-headless`).
 
-- `python tools/import_catalog.py` reads `research/internet/artwork.md` and creates any missing
-  work pages, choosing the cleanest image for each (unwatermarked first). Existing pages are left
-  alone. Add `--refresh-images` to re-pick images after new downloads arrive.
+- `python tools/import_catalog.py` reads round 1 of the artwork search,
+  `research/internet/batch1/batch1.md`, and creates any missing work pages, choosing the cleanest
+  image for each (unwatermarked first). Existing pages are left alone.
+- `python tools/import_batch2.py` imports round 2 (`research/internet/batch2/`). It replaces
+  watermarked images with clean ones unwarped from Great Big Canvas product pictures, cuts new
+  paintings out of dealers' photos of framed originals using hand-measured corners, and records
+  duplicate listings under "Also listed at". `tools/flatten_canvas.py` holds the image geometry.
+  For a later batch, copy this script and fill in its tables.
 - `python tools/prepare_scans.py [names...]` crops paintings and portraits out of the scans in
   `research/scans/`.
 - `python tools/build_scrapbook.py` rebuilds the scrapbook pages from `research/transcripts/` and
@@ -64,7 +70,7 @@ Python 3 with Pillow, PyMuPDF and PyYAML (`pip install pillow pymupdf pyyaml`).
 
 ## Before publishing
 
-- 25 of the 54 gallery images come from Getty Images, Bridgeman and similar sites and carry watermarks. They are
+- 15 of the 66 gallery images come from Getty Images, Bridgeman and similar sites and carry watermarks. They are
   placeholders until the family has clean photographs.
 - The scrapbook reproduces full newspaper and magazine articles. The family owns the clippings,
   but the publishers may still hold copyright; consider asking them or trimming to excerpts before
