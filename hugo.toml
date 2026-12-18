@@ -1,0 +1,56 @@
+baseURL = "https://hutchingsgallery.example/"
+locale = "en-US"
+title = "LaVere Hutchings · Watercolors"
+enableRobotsTXT = true
+# research/ holds the family's raw scans and notes; keep it out of the build.
+ignoreFiles = ["^research/"]
+
+[params]
+  description = "The watercolors of LaVere Hutchings (1918-1999): Idaho sign maker, Jamestown painter, teacher and author of Make Your Watercolors Sing."
+  artist = "LaVere Hutchings"
+  lifespan = "1918 - 1999"
+  # Where people can send stories, photos of paintings they own, and corrections.
+  # Leave empty to hide the contact links.
+  contactEmail = ""
+
+[taxonomies]
+  subject = "subjects"
+
+[menus]
+  [[menus.main]]
+    name = "Gallery"
+    pageRef = "/works"
+    weight = 10
+  [[menus.main]]
+    name = "His Life"
+    pageRef = "/life"
+    weight = 20
+  [[menus.main]]
+    name = "The Studio"
+    pageRef = "/studio"
+    weight = 30
+  [[menus.main]]
+    name = "Books"
+    pageRef = "/books"
+    weight = 40
+  [[menus.main]]
+    name = "Scrapbook"
+    pageRef = "/scrapbook"
+    weight = 50
+
+[imaging]
+  quality = 82
+  resampleFilter = "Lanczos"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+[build]
+  writeStats = false
+
+[caches.images]
+  dir = ":resourceDir/_gen"
+  maxAge = -1

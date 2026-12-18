@@ -1,0 +1,43 @@
+# Gallery groupings. "pigment" is one of his own colours (data/palette.yaml).
+- name: Barns & Back Roads
+  key: barns
+  pigment: Burnt Sienna
+  hex: "#8a4a36"
+  blurb: Weathered shacks, tin roofs, leaning posts and the dirt roads between them. "It's fun to paint old shacks and barns," he wrote, and he never stopped.
+  cover: old-family-home
+- name: Gold Country Towns
+  key: towns
+  pigment: Yellow Ochre
+  hex: "#b07640"
+  blurb: Jamestown, Sonora, Coulterville, Hornitos. The Mother Lode towns he lived among for twenty years, in rain, snow and morning light.
+  cover: jamestown-1984
+- name: Ranch & Range
+  key: west
+  pigment: Scarlet Lake
+  hex: "#c4452f"
+  blurb: Roundups, brandings and tired ponies, painted from sketches made on working ranches.
+  cover: splitting-the-herd
+- name: Coast & Harbor
+  key: coast
+  pigment: Manganese Blue
+  hex: "#2f6fbf"
+  blurb: Piers, fishing boats and the Mendocino headlands, from the Santa Monica years onward.
+  cover: early-mendocino
+- name: Rivers & Seasons
+  key: rivers
+  pigment: Cobalt Violet
+  hex: "#93409d"
+  blurb: Snowbanks and still water at dusk, the trout streams he fished with his father as a boy.
+  cover: sundown
+- name: Figures & Flowers
+  key: figures
+  pigment: Permanent Rose
+  hex: "#b3253f"
+  blurb: A cocky banty rooster, poppies, a day at the beach, two friends in folding chairs.
+  cover: banty-rooster
+- name: Studio & Sketchbook
+  key: studio
+  pigment: Winsor Green
+  hex: "#24594b"
+  blurb: Teaching boards, colour studies and quick sketches, the working side of the painter.
+  cover: color-wheel

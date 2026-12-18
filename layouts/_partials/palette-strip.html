@@ -1,0 +1,4 @@
+{{/* His fourteen colours, as he painted them on his colour wheel (1983). */}}
+<div class="palette-strip" aria-hidden="true">
+  {{- range hugo.Data.palette }}<span style="--c:{{ .hex }}" title="{{ .name }}"></span>{{ end -}}
+</div>

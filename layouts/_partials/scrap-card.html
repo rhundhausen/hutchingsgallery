@@ -1,0 +1,10 @@
+<a class="scrap" href="{{ .RelPermalink }}">
+  <span class="scrap-img">
+    {{- with .Resources.GetMatch "scan-01.*" }}{{ with .Process "fill 520x650 Top webp q72" }}
+    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
+    {{- end }}{{ end }}
+  </span>
+  <span class="scrap-date">{{ partial "clip-date.html" . }}</span>
+  <span class="scrap-title">{{ .Title }}</span>
+  <span class="scrap-pub">{{ partial "clip-pub.html" . }}</span>
+</a>

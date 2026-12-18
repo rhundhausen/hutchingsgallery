@@ -1,0 +1,5 @@
+{{- /* {{< chapter n="1" mark="Idaho" id="idaho" >}} markdown {{< /chapter >}} */ -}}
+<section class="chapter"{{ with .Get "id" }} id="{{ . }}"{{ end }}>
+  <div class="chapter-mark"><b>{{ .Get "n" }}</b>{{ .Get "mark" }}</div>
+  <div class="prose">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+</section>

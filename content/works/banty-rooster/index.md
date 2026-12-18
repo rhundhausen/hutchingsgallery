@@ -1,0 +1,17 @@
+---
+title: "Banty Rooster"
+catalog_id: LH-0019
+medium: "Transparent watercolor"
+size: "14½ x 22 in"
+edition: "Also issued as a limited-edition print by Haddad Fine Arts, Anaheim"
+subjects: ["Figures & Flowers"]
+source: scan
+published_in: "Art West, March/April 1985"
+published_page: 44
+featured: true
+weight: 6
+---
+
+{{< in-his-words >}}
+One of the joys of my life was the creation of this "Macho Bird." He is cocky, self-assured and alert, a real lady's man. (I don't show his little wife and chicks that are following behind.)
+{{< /in-his-words >}}

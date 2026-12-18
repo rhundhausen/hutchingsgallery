@@ -1,0 +1,5 @@
+<ol class="timeline">
+{{- range hugo.Data.timeline }}
+  <li><span class="yr">{{ .year }}</span><span class="ev">{{ .event | markdownify }}</span></li>
+{{- end }}
+</ol>

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<header class="page-head"><p class="eyebrow">The Gallery</p><h1>Subjects</h1></header>
+<div class="wrap subject-grid">
+  {{- range hugo.Data.subjects }}
+  <a class="subject-tile" href="{{ "works/" | relURL }}#{{ .key }}" style="--pig:{{ .hex }}">
+    <span class="subject-swatch" aria-hidden="true"></span>
+    <span class="subject-name">{{ .name }}</span>
+    <span class="subject-pig">{{ .pigment }}</span>
+  </a>
+  {{- end }}
+</div>
+{{ end }}

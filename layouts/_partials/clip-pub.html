@@ -1,0 +1,3 @@
+{{- $p := .Params.publication | default .Params.clip_kind -}}
+{{- $p = replaceRE `\s*\(.*?\)` "" $p | replaceRE `,\s*(page|"|by|Vol|Sonora, Cal).*$` "" | replaceRE `"[^"]*"` "" -}}
+{{- trim $p " ,;" -}}

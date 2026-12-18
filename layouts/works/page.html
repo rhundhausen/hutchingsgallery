@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{- $s := partial "subject-of.html" . -}}
+{{- $img := .Resources.GetMatch "painting.*" -}}
+<section class="wall" style="--pig:{{ $s.hex }}">
+  <div class="wrap wall-inner" data-lightbox>
+    {{- with $img }}
+    {{- $show := .Process "fit 1800x1500 webp q84" }}
+    {{- $full := .Process "fit 2600x2200 webp q86" }}
+    <a class="mat" href="{{ $full.RelPermalink }}" data-zoom data-title="{{ $.Title }}" data-meta="{{ with $.Params.year }}{{ . }} · {{ end }}{{ $.Params.medium }}{{ with $.Params.size }} · {{ . }}{{ end }}">
+      <img src="{{ $show.RelPermalink }}" width="{{ $show.Width }}" height="{{ $show.Height }}" alt="{{ $.Title }}, a {{ lower ($.Params.medium | default "watercolor") }} by LaVere Hutchings{{ with $.Params.description }}. {{ . }}{{ end }}" fetchpriority="high">
+    </a>
+    {{- end }}
+    {{ partial "plate.html" . }}
+    {{ with .Params.reproduction }}<p class="bw-note">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<div class="wrap work-body" style="--pig:{{ $s.hex }}">
+  <article>
+    <p class="eyebrow"><a href="{{ "works/" | relURL }}#{{ $s.key }}" style="text-decoration:none">{{ $s.name }}</a></p>
+    <h1>{{ .Title }}{{ if .Params.untitled }} <small style="font-size:.4em;font-family:var(--caps);letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase;vertical-align:middle">(descriptive title)</small>{{ end }}</h1>
+    {{ with .Params.description }}<p class="work-desc">{{ . }}</p>{{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{- if .Params.watermark }}
+    <div class="notice">
+      <strong>A placeholder image</strong>
+      The only picture of this painting we have found online is a small preview with an image agency's watermark. If you own it, or have a good photograph, the family would be grateful for a clean copy.
+    </div>
+    {{- end }}
+    {{- $prev := .PrevInSection -}}{{- $next := .NextInSection -}}
+    <nav class="pager" aria-label="More paintings">
+      {{ with $next }}<a href="{{ .RelPermalink }}"><small>&larr; Previous</small><span>{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+      {{ with $prev }}<a href="{{ .RelPermalink }}"><small>Next &rarr;</small><span>{{ .Title }}</span></a>{{ end }}
+    </nav>
+  </article>
+  <aside>
+    <dl class="details">
+      <dt>Artist</dt><dd>LaVere Hutchings, N.W.S. (1918 to 1999)</dd>
+      {{ with .Params.alt_titles }}<dt>Also known as</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+      {{ with .Params.year }}<dt>Date</dt><dd>{{ . }}</dd>{{ end }}
+      <dt>Medium</dt><dd>{{ .Params.medium | default "Transparent watercolor" }}</dd>
+      {{ with .Params.size }}<dt>Size</dt><dd>{{ . }}{{ if not (findRE `in` .) }} in{{ end }}</dd>{{ end }}
+      {{ with .Params.place }}<dt>Place</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .Params.collection }}<dt>Collection</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .Params.edition }}<dt>Prints</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .Params.published_in }}<dt>Reproduced in</dt><dd>{{ . }}{{ with $.Params.published_page }}, p. {{ . }}{{ end }}</dd>{{ end }}
+      {{- if eq .Params.source "internet" }}
+      <dt>Image</dt><dd>{{ with .Params.image_page }}<a href="{{ . }}" rel="noopener">{{ $.Params.image_source }}</a>{{ else }}{{ .Params.image_source }}{{ end }}</dd>
+      {{- with .Params.also_seen }}<dt>Also listed at</dt><dd>{{ range $i, $e := . }}{{ if $i }}, {{ end }}<a href="{{ $e.page }}" rel="noopener">{{ $e.site }}</a>{{ end }}</dd>{{ end }}
+      {{- else if eq .Params.source "family" }}
+      <dt>Image</dt><dd>Scanned from the original in the family's collection</dd>
+      {{- else }}
+      <dt>Image</dt><dd>Scanned from the family's copy of the publication</dd>
+      {{- end }}
+      {{ with .Params.catalog_id }}<dt>Catalog no.</dt><dd>{{ . }}</dd>{{ end }}
+    </dl>
+  </aside>
+</div>
+
+{{- $related := where (where site.RegularPages "Section" "works") "Params.subjects" "intersect" .Params.subjects -}}
+{{- $related = where $related "RelPermalink" "ne" .RelPermalink -}}
+{{- with first 4 (shuffle $related) }}
+<section class="related wrap" style="--pig:{{ $s.hex }}">
+  {{ partial "ribbon.html" (dict "text" (printf "More %s" $s.name) "class" "small") }}
+  <div class="related-grid" data-lightbox>
+    {{ range . }}{{ partial "work-card.html" . }}{{ end }}
+  </div>
+</section>
+{{- end }}
+{{ end }}

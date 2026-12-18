@@ -1,0 +1,5 @@
+{{/* A lettered banner like the ones he drew on his award certificates. */}}
+{{- $tag := .tag | default "h2" -}}
+{{- $attrs := printf `class="ribbon%s"` (cond (ne (.class | default "") "") (printf " %s" .class) "") -}}
+{{- with .id }}{{ $attrs = printf `%s id="%s"` $attrs . }}{{ end -}}
+{{- printf `<%s %s><span class="ribbon-tail l" aria-hidden="true"></span><span class="ribbon-band">%s</span><span class="ribbon-tail r" aria-hidden="true"></span></%s>` $tag $attrs (.text | htmlEscape) $tag | safeHTML -}}

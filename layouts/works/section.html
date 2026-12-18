@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- $works := .Pages.ByWeight -}}
+<header class="page-head">
+  <p class="eyebrow">The Gallery</p>
+  <h1>{{ .Title }}</h1>
+  <div class="lede">{{ .Content }}</div>
+</header>
+<div class="wrap">
+  <ul class="filters" aria-label="Show paintings by subject">
+    <li><button type="button" data-filter="all" aria-pressed="true" data-blurb="">All <small>{{ len $works }}</small></button></li>
+    {{- range hugo.Data.subjects }}
+    {{- $name := .name }}
+    {{- $n := len (where $works "Params.subjects" "intersect" (slice $name)) }}
+    {{- if $n }}
+    <li><button type="button" data-filter="{{ .key }}" aria-pressed="false" style="--pig:{{ .hex }}" data-blurb="{{ .blurb }}"><i></i>{{ .name }} <small>{{ $n }}</small></button></li>
+    {{- end }}
+    {{- end }}
+  </ul>
+  <p class="room-note" data-room-note aria-live="polite"></p>
+  <div class="gallery" data-gallery data-lightbox>
+    {{- range $works }}{{ partial "work-card.html" . }}{{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,20 @@
+<footer class="site-footer">
+  {{ partial "palette-strip.html" . }}
+  <div class="wrap footer-inner">
+    <div class="footer-sig">
+      {{ partial "signature.html" . }}
+      <p>Marion LaVere Hutchings · 1918 - 1999<br>Lewisville, Idaho · Idaho Falls · Jamestown, California</p>
+    </div>
+    <div class="footer-note">
+      <p class="eyebrow">Share a memory</p>
+      <p>Did you take one of his workshops, or does one of his paintings hang in your home? The family would love to hear about it, and to photograph works we have only seen in print.</p>
+      {{ with site.Params.contactEmail }}<p><a class="btn" href="mailto:{{ . }}?subject=LaVere%20Hutchings">Write to the family</a></p>{{ end }}
+    </div>
+    <div class="footer-links">
+      <ul>
+        {{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+      </ul>
+    </div>
+  </div>
+  <p class="wrap legal">Paintings and writings © the Estate of LaVere Hutchings. Images are shown for remembrance; please ask before reproducing them.</p>
+</footer>

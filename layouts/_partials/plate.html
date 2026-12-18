@@ -1,0 +1,15 @@
+{{/* Magazine-plate caption: Title ......... Watercolor ......... 22 x 30 */}}
+{{- $medium := .Params.medium | default "Watercolor" -}}
+{{- $short := cond (findRE `(?i)^(transparent )?watercolou?r` $medium) "Watercolor" $medium -}}
+{{- if gt (len $short) 22 }}{{ $short = "Watercolor" }}{{ end -}}
+{{- $size := "" -}}
+{{- with .Params.size }}{{ $size = replaceRE `(?i)^sight\s+` "" . | replaceRE `;.*$` "" | replaceRE `\s*in$` "" }}{{ end -}}
+<p class="plate">
+  <span class="plate-title">{{ .Title }}</span>
+  <span class="plate-lead" aria-hidden="true"></span>
+  <span class="plate-medium">{{ $short }}</span>
+  {{- with $size }}
+  <span class="plate-lead" aria-hidden="true"></span>
+  <span class="plate-size">{{ . }}</span>
+  {{- end }}
+</p>

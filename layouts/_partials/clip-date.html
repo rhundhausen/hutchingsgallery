@@ -1,0 +1,1 @@
+{{- with .Params.date_label }}{{ . }}{{ else }}{{ if eq .Date.Day 1 }}{{ .Date.Format "January 2006" }}{{ else }}{{ .Date.Format "January 2, 2006" }}{{ end }}{{ end -}}

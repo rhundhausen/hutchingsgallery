@@ -1,0 +1,59 @@
+# Sampled from his painted colour wheel ("Color Art piece" scan), in the order
+# the tubes sit around the wheel. "kind" follows his own split in The Artist's
+# Magazine, May 1986: staining colours vs grainy (liftable) colours.
+- name: Yellow Ochre
+  hex: '#b07640'
+  family: earth
+  kind: Grainy
+- name: Burnt Umber
+  hex: '#4a3a33'
+  family: earth
+  kind: Grainy
+- name: Winsor Green
+  hex: '#24594b'
+  family: green
+  kind: Stainer
+- name: Manganese Blue
+  hex: '#2f6fbf'
+  family: blue
+  kind: ''
+- name: Winsor Blue
+  hex: '#2a2a7a'
+  family: blue
+  kind: Stainer
+- name: French Ultramarine
+  hex: '#2b33a6'
+  family: blue
+  kind: Grainy
+- name: Permanent Rose
+  hex: '#b3253f'
+  family: red
+  kind: Stainer
+- name: Cobalt Violet
+  hex: '#93409d'
+  family: violet
+  kind: ''
+- name: Alizarin Crimson
+  hex: '#c11f29'
+  family: red
+  kind: Stainer
+- name: Winsor Red
+  hex: '#e52d27'
+  family: red
+  kind: Stainer
+- name: Cadmium Red
+  hex: '#e03335'
+  family: red
+  kind: Grainy
+- name: Scarlet Lake
+  hex: '#d1402b'
+  family: red
+  kind: Stainer
+- name: Burnt Sienna
+  hex: '#8a4a36'
+  family: earth
+  kind: Grainy
+- name: New Gamboge
+  hex: '#ef9b3f'
+  family: yellow
+  kind: Stainer

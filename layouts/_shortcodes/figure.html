@@ -1,0 +1,13 @@
+{{- /* {{< figure src="images/portrait.jpg" caption="..." class="taped polaroid tilt-l" width="700" >}}
+       src is looked up in the page bundle (or page="/scrapbook/x"), then in assets/. */ -}}
+{{- $src := .Get "src" -}}
+{{- $host := .Page -}}{{- with .Get "page" }}{{ $host = site.GetPage . }}{{ end -}}
+{{- $r := $host.Resources.GetMatch $src | default (resources.Get $src) -}}
+{{- $w := .Get "width" | default "1200" -}}
+{{- with $r }}
+{{- $img := cond (eq .MediaType.SubType "png") (.Process (printf "fit %sx%s png" $w $w)) (.Process (printf "fit %sx%s webp q80" $w $w)) }}
+<figure class="{{ $.Get "class" }}"{{ with $.Get "style" }} style="{{ . | safeCSS }}"{{ end }}>
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Get "alt" | default ($.Get "caption") }}" loading="lazy">
+  {{ with $.Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
+{{- else }}{{ warnf "figure: %s not found on %s" $src $.Page.File.Path }}{{ end }}

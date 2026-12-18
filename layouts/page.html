@@ -1,0 +1,10 @@
+{{ define "main" }}
+<header class="page-head"{{ with .Params.wash }} style="--head-wash: var(--{{ . }})"{{ end }}>
+  {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+</header>
+<article class="{{ .Params.width | default "narrow" }} prose">
+  {{ .Content }}
+</article>
+{{ end }}

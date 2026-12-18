@@ -1,0 +1,32 @@
+{{ define "main" }}
+<header class="page-head" style="--head-wash: var(--burnt-sienna)">
+  <p class="eyebrow">The Scrapbook</p>
+  <h1>{{ .Title }}</h1>
+  <div class="lede">{{ .Content }}</div>
+</header>
+<div class="wrap">
+  {{- $decades := slice
+      (dict "label" "The 1970s" "from" 1970 "to" 1979)
+      (dict "label" "The 1980s" "from" 1980 "to" 1989)
+      (dict "label" "The 1990s" "from" 1990 "to" 1999) }}
+  {{- range $decades }}
+    {{- $d := . }}
+    {{- $items := slice }}
+    {{- range $.Pages.ByDate }}
+      {{- if and (ne .Params.clip_kind "Ephemera") (ge .Date.Year $d.from) (le .Date.Year $d.to) }}{{ $items = $items | append . }}{{ end }}
+    {{- end }}
+    {{- with $items }}
+  <section class="decade">
+    <h2 class="decade-label">{{ $d.label }}</h2>
+    <div class="scraps">{{ range . }}{{ partial "scrap-card.html" . }}{{ end }}</div>
+  </section>
+    {{- end }}
+  {{- end }}
+  {{- with where .Pages "Params.clip_kind" "Ephemera" }}
+  <section class="decade">
+    <h2 class="decade-label">Keepsakes</h2>
+    <div class="scraps">{{ range . }}{{ partial "scrap-card.html" . }}{{ end }}</div>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

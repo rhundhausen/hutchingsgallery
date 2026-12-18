@@ -1,0 +1,6 @@
+{{- /* {{< works "old-family-home, sundown" >}}: small gallery of named works. */ -}}
+<div class="related-grid" data-lightbox style="margin:2.4rem 0">
+{{- range split (.Get 0) "," }}
+  {{- with site.GetPage (printf "/works/%s" (trim . " ")) }}{{ partial "work-card.html" . }}{{ else }}{{ warnf "works: no work %q" . }}{{ end }}
+{{- end }}
+</div>

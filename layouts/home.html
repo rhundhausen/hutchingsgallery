@@ -1,0 +1,135 @@
+{{ define "main" }}
+{{- $works := where site.RegularPages "Section" "works" -}}
+{{- $featured := (where $works "Params.featured" true).ByWeight -}}
+
+<section class="hero">
+  <div class="hero-wash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Watercolorist · Teacher · Author</p>
+      <h1 class="hero-name">LaVere <em>Hutchings</em></h1>
+      <p class="hero-dates">1918 <span class="dot">·</span> 1999</p>
+      <div class="hero-lede">{{ .Content }}</div>
+      <p class="hero-actions">
+        <a class="btn" href="{{ "works/" | relURL }}">Enter the gallery</a>
+        <a class="btn ghost" href="{{ "life/" | relURL }}">His story</a>
+      </p>
+    </div>
+    <div class="hero-art">
+      <div class="hero-stage" data-rotator>
+        {{- range $i, $p := first 8 $featured }}
+        {{- with $p.Resources.GetMatch "painting.*" }}
+        {{- $img := .Process "fit 1400x1100 webp q82" }}
+        <a class="hero-slide{{ if eq $i 0 }} is-on{{ end }}" href="{{ $p.RelPermalink }}" data-plate="{{ $p.Title }}|{{ $p.Params.size | default "" }}">
+          <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.Title }}" {{ if gt $i 0 }}loading="lazy"{{ else }}fetchpriority="high"{{ end }}>
+        </a>
+        {{- end }}
+        {{- end }}
+      </div>
+      <p class="plate hero-plate" aria-live="polite">
+        <span class="plate-title" data-plate-title>{{ (index $featured 0).Title }}</span>
+        <span class="plate-lead" aria-hidden="true"></span>
+        <span class="plate-medium">Watercolor</span>
+        <span class="plate-lead" aria-hidden="true"></span>
+        <span class="plate-size" data-plate-size>{{ (index $featured 0).Params.size }}</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="band quote-band">
+  <div class="wrap quote-grid">
+    {{- with resources.Get "images/portrait-straw-hat.jpg" }}{{ with .Process "fit 700x700 webp q80" }}
+    <figure class="taped polaroid tilt-l">
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="LaVere Hutchings in a straw hat, about 1985" loading="lazy">
+      <figcaption>Jamestown, 1985</figcaption>
+    </figure>
+    {{ end }}{{ end }}
+    <blockquote class="big-quote">
+      <p>{{ .Params.quote }}</p>
+      <footer>{{ .Params.quote_source }}</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="band subjects-band">
+  <div class="wrap">
+    {{ partial "ribbon.html" (dict "text" "Wander the Gallery") }}
+    <p class="section-intro">{{ len $works }} paintings, studies and prints so far, gathered from the family's files, the magazines that featured him, and collectors. Each room is keyed to one of the fourteen colours on his palette.</p>
+    <div class="subject-grid">
+      {{- range hugo.Data.subjects }}
+      {{- $s := . }}
+      {{- $count := len (where $works "Params.subjects" "intersect" (slice .name)) }}
+      {{- $cover := site.GetPage (printf "/works/%s" .cover) }}
+      <a class="subject-tile" href="{{ "works/" | relURL }}#{{ .key }}" style="--pig:{{ .hex }}">
+        <span class="subject-swatch" aria-hidden="true"></span>
+        {{- with $cover }}{{ with .Resources.GetMatch "painting.*" }}{{ with .Process "fill 560x400 Center webp q76" }}
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
+        {{- end }}{{ end }}{{ end }}
+        <span class="subject-name">{{ .name }}</span>
+        <span class="subject-pig">{{ .pigment }} · {{ $count }} works</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="band strip-band">
+  <div class="wrap">
+    {{ partial "ribbon.html" (dict "text" "From the Jamestown Walls") }}
+  </div>
+  <div class="strip" data-strip>
+    {{- range $featured }}{{ partial "work-card.html" . }}{{ end }}
+  </div>
+</section>
+
+<section class="band neon-band">
+  <div class="wrap neon-grid">
+    <div>
+      <p class="neon-sign" aria-label="Hutch Neon Sign Co."><span class="n1">Hutch</span> <span class="n2">Neon</span> <span class="n3">Sign Co.</span></p>
+      <p class="neon-copy">Before the paint there was glass and gas. For twenty-one years LaVere designed and built neon and plastic signs in Idaho Falls, painting at the easel on the side. Strong shapes, clean lettering and colour you can read from across the street: the sign shop never left his watercolors.</p>
+      <a class="btn neon-btn" href="{{ "life/#neon" | relURL }}">The Idaho Falls years</a>
+    </div>
+    {{- with resources.Get "images/neon-inland-empire.jpg" }}{{ with .Process "fit 900x700 webp q78" }}
+    <figure class="neon-photo">
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="A lit Inland Empire Insurance sign with a bighorn ram, photographed at night" loading="lazy">
+      <figcaption>An Inland Empire Insurance sign, from the family's photographs</figcaption>
+    </figure>
+    {{- end }}{{ end }}
+  </div>
+</section>
+
+<section class="band books-band">
+  <div class="wrap books-grid">
+    <div>
+      {{ partial "ribbon.html" (dict "text" "Make Your Watercolors Sing") }}
+      <p class="section-intro">Three books carried his teaching far beyond Jamestown: two Walter Foster lesson books sold in art stores across the country, and the North Light hardcover that watercolor teachers still recommend.</p>
+      <a class="btn" href="{{ "books/" | relURL }}">The books</a>
+    </div>
+    <div class="book-fan">
+      {{- range slice "make-your-watercolors-sing" "its-fun-to-paint-old-shacks-and-barns" "its-fun-to-paint-roads-and-rivers-in-watercolor" }}
+      {{- with resources.Get (printf "images/books/%s.jpg" .) }}{{ with .Process "fit 420x560 webp q80" }}
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Book cover" loading="lazy">
+      {{- end }}{{ end }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="band scrap-band">
+  <div class="wrap scrap-grid">
+    <div class="scrap-copy">
+      {{ partial "ribbon.html" (dict "text" "The Scrapbook") }}
+      <p class="section-intro">Forty years of clippings: the Union Democrat, the Modesto Bee, Art West, The Artist's Magazine. Opening day at the gallery, autumn shows, and the awards he designed and lettered by hand.</p>
+      <a class="btn" href="{{ "scrapbook/" | relURL }}">Open the scrapbook</a>
+    </div>
+    <div class="scrap-pile" aria-hidden="true">
+      {{- range first 4 (where site.RegularPages "Section" "scrapbook") }}
+      {{- with .Resources.GetMatch "*.jpg" }}{{ with .Process "fit 420x520 webp q70" }}
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
+      {{- end }}{{ end }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

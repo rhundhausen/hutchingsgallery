@@ -1,0 +1,9 @@
+<ul class="tubes">
+{{- range hugo.Data.palette }}
+  <li class="tube" style="--c:{{ .hex }}">
+    <span class="tube-swatch" aria-hidden="true"></span>
+    <span class="tube-name">{{ .name }}</span>
+    <span class="tube-kind">{{ with .kind }}{{ . }}{{ else }}&nbsp;{{ end }}</span>
+  </li>
+{{- end }}
+</ul>

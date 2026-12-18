@@ -1,0 +1,8 @@
+<div class="certificate">
+  <h2>At a glance</h2>
+  <dl>
+  {{- range hugo.Data.glance }}
+    <dt>{{ .k }}</dt><dd>{{ .v | markdownify }}</dd>
+  {{- end }}
+  </dl>
+</div>

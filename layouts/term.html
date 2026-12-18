@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{- $name := .Title -}}{{- $s := dict "hex" "#8a4a36" "blurb" "" -}}
+{{- range hugo.Data.subjects }}{{ if eq .name $name }}{{ $s = . }}{{ end }}{{ end -}}
+<header class="page-head" style="--head-wash: {{ $s.hex }}">
+  <p class="eyebrow" style="color: {{ $s.hex }}">{{ $s.pigment }}</p>
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ $s.blurb }}</p>
+</header>
+<div class="wrap">
+  <div class="gallery" data-lightbox>{{ range .Pages.ByWeight }}{{ partial "work-card.html" . }}{{ end }}</div>
+</div>
+{{ end }}

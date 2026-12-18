@@ -1,0 +1,18 @@
+{{- $p := . -}}
+{{- $s := partial "subject-of.html" $p -}}
+{{- with $p.Resources.GetMatch "painting.*" -}}
+  {{- $th := .Process "fit 720x900 webp q78" -}}
+  {{- $lg := .Process "fit 2000x1600 webp q82" -}}
+  <figure class="card{{ if $p.Params.watermark }} has-mark{{ end }}" data-subject="{{ $s.key }}" style="--pig:{{ $s.hex }};--ar:{{ div (float $th.Width) $th.Height | lang.FormatNumber 3 }}">
+    <a class="card-link" href="{{ $p.RelPermalink }}"
+       data-full="{{ $lg.RelPermalink }}" data-w="{{ $lg.Width }}" data-h="{{ $lg.Height }}"
+       data-title="{{ $p.Title }}"
+       data-meta="{{ with $p.Params.year }}{{ . }} · {{ end }}{{ $p.Params.medium | default "Watercolor" }}{{ with $p.Params.size }} · {{ . }}{{ end }}">
+      <span class="mat"><img src="{{ $th.RelPermalink }}" width="{{ $th.Width }}" height="{{ $th.Height }}" loading="lazy" decoding="async" alt="{{ $p.Title }}, by LaVere Hutchings{{ with $p.Params.description }}. {{ . }}{{ end }}"></span>
+    </a>
+    <figcaption>
+      <span class="card-title">{{ $p.Title }}</span>
+      <span class="card-meta">{{ with $p.Params.year }}{{ . }} · {{ end }}{{ with $p.Params.size }}{{ replaceRE `(?i)^sight\s+` "" . | replaceRE `;.*$` "" }}{{ else }}{{ $s.name }}{{ end }}</span>
+    </figcaption>
+  </figure>
+{{- end -}}

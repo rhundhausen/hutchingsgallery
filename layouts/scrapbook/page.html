@@ -1,0 +1,29 @@
+{{ define "main" }}
+<header class="clip-head wrap">
+  <p class="eyebrow">{{ .Params.clip_kind }} · {{ partial "clip-date.html" . }}</p>
+  <h1>{{ .Title }}</h1>
+  <p class="clip-meta">{{ partial "clip-pub.html" . }}{{ with .Params.byline }}{{ if ne . "none" }} · {{ replaceRE `(?i)^by\s+` "" . | replaceRE `\s*\(.*$` "" }}{{ end }}{{ end }}</p>
+</header>
+<div class="clip-scans" data-lightbox>
+  {{- range $i, $r := .Resources.Match "scan-*" }}
+  {{- $show := $r.Process "fit 900x1100 webp q76" }}
+  {{- $full := $r.Process "fit 2000x2000 webp q82" }}
+  <a href="{{ $full.RelPermalink }}" data-zoom data-title="{{ $.Title }}" data-meta="Scan {{ add $i 1 }} of {{ len ($.Resources.Match "scan-*") }}">
+    <img src="{{ $show.RelPermalink }}" width="{{ $show.Width }}" height="{{ $show.Height }}" alt="Scan {{ add $i 1 }} of {{ $.Title }}" loading="{{ if lt $i 2 }}eager{{ else }}lazy{{ end }}">
+  </a>
+  {{- end }}
+</div>
+<article class="wrap">
+  {{ partial "ribbon.html" (dict "text" "Transcription" "class" "small sienna") }}
+  <div class="transcript prose">
+    {{ .Content }}
+  </div>
+  {{ with .Params.scan_notes }}<p class="clip-note"><strong>About the scans.</strong> {{ . | markdownify }}</p>{{ end }}
+  <p class="copyright-note">Transcribed from the family's clipping for remembrance. Uncertain words are marked [?]. The text remains the copyright of its publisher or author.</p>
+  {{- $prev := .PrevInSection -}}{{- $next := .NextInSection -}}
+  <nav class="pager" aria-label="More clippings">
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><small>&larr; Earlier</small><span>{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><small>Later &rarr;</small><span>{{ .Title }}</span></a>{{ end }}
+  </nav>
+</article>
+{{ end }}

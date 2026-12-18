@@ -1,0 +1,7 @@
+{{/* Returns the data/subjects.yaml entry for a work's first subject. */}}
+{{- $s := dict "key" "barns" "hex" "#8a4a36" "name" "" -}}
+{{- with .Params.subjects -}}
+  {{- $name := index . 0 -}}
+  {{- range hugo.Data.subjects }}{{ if eq .name $name }}{{ $s = . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $s -}}
