@@ -14,4 +14,5 @@ also_seen:
   page: https://www.gettyimages.in/detail/news-photo/mark-twains-cabin-by-lavere-hutchings-news-photo/535045744
 weight: 50
 image_note: Flattened from the print seller's picture of a stretched canvas, which trims a little from each edge
+size: 5½ x 7½
 ---

@@ -14,4 +14,6 @@ also_seen:
   page: https://www.gettyimages.in/detail/news-photo/old-hornitos-by-lavere-hutchings-news-photo/535046018
 weight: 50
 image_note: Flattened from the print seller's picture of a stretched canvas, which trims a little from each edge
+size: 11 x 14
+ref: 94-2914
 ---

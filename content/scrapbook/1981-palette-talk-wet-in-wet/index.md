@@ -49,3 +49,10 @@ After graduating from Idaho State College, LaVere Hutchings served during World 
 ### Cover lines
 
 "Palette Talk" with "NUMBER 49" roundel; "PUBLISHED BY M. GRUMBACHER, INC. ©1981 BY M. GRUMBACHER, INC." Cover image: painting of two antique dolls (artist not credited on the cover). No cover lines refer to the Hutchings article.
+
+### Inscription on the family's second copy
+
+A second copy of pages 10 and 11, photographed by the family in May 2011 (P1030233), is signed in black felt pen across the top of page 11, above the title:
+
+> To LaVere - Best Wishes! Herb Rogoff
+> Editor "PT"

@@ -12,3 +12,5 @@ image_page: "https://www.prints.com/prints.php/LaVere_Hutchings/Boats_Near_Mendo
 watermark: false
 weight: 50
 ---
+
+Accepted for Watercolor U.S.A. 1984 at the Springfield Art Museum, Missouri. See the [jury notice](/scrapbook/1984-watercolor-usa-springfield/) in the scrapbook.

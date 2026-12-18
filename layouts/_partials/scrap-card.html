@@ -2,7 +2,9 @@
   <span class="scrap-img">
     {{- with .Resources.GetMatch "scan-01.*" }}{{ with .Process "fill 520x650 Top webp q72" }}
     <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
-    {{- end }}{{ end }}
+    {{- end }}{{ else }}
+    <span class="scrap-text"><em>{{ .Params.clip_kind | default "Clipping" }}</em><span>Transcription only</span></span>
+    {{- end }}
   </span>
   <span class="scrap-date">{{ partial "clip-date.html" . }}</span>
   <span class="scrap-title">{{ .Title }}</span>

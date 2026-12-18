@@ -7,7 +7,9 @@ For each clipping or magazine feature this writes a page bundle:
 
 Transcripts come from research/transcripts/*.md (one per article). Scans come
 from research/scans; rotations are listed here because many pages were laid
-on the scanner sideways or upside down.
+on the scanner sideways or upside down. Names starting "P1030" are the family's
+May 2011 photographs in research/box2011: the paper is found against the dark
+table and straightened before use.
 
 Run from the repo root:  python tools/build_scrapbook.py
 Re-running overwrites the generated bundles.
@@ -24,10 +26,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from prepare_scans import load  # noqa: E402
 
+import cv2
+import numpy as np
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 TRANSCRIPTS = ROOT / "research" / "transcripts"
+BOX = ROOT / "research" / "box2011"
+WHOLE_PHOTO = {"P1030214"}  # a large grey board that fills the frame: no table to find it against
 OUT = ROOT / "content" / "scrapbook"
 MAX_SIDE = 1900
 
@@ -104,8 +110,74 @@ ITEMS = {
          ("Watercolors business card.png", 270)]),
 }
 
+# The family's May 2011 photographs (research/box2011). Letters whose letterheads carry
+# private addresses are transcribed without their photograph; the BYU student's letter, the
+# Foster contract, the hospital newsletter tribute and the blurred 1998 clipping are left out.
+ITEMS.update({
+    "1971-sun-telegram-the-searchers-purchase-award": (
+        "1971-10-17-sun-telegram-the-searchers-wins-elliott-purchase-award.md", "Newspaper", "1971-10-17",
+        [("P1030220", 0)]),
+    "1974-all-california-art-exhibition-young-lovers": (
+        "1974-03-14-national-orange-show-all-california-art-exhibition-young-lovers.md", "Exhibition", "1974-03-14",
+        [("P1030214", 0)]),
+    "1974-watercolor-west-invitation": (
+        "1974-05-14-watercolor-west-letter-invitation-to-associate-membership.md", "Letter", "1974-05-14", []),
+    "1977-national-watercolor-society-new-member": (
+        "1977-10-04-national-watercolor-society-new-member-center-stage.md", "Letter", "1977-10-04", []),
+    "1981-whos-who-in-american-art": (
+        "1981-12-21-whos-who-in-american-art-invitation-letter.md", "Letter", "1981-12-21",
+        [("P1030228", 0)]),
+    "1984-watercolor-usa-springfield": (
+        "1984-XX-springfield-art-museum-watercolor-usa-1984-jury-notification.md", "Exhibition", "1984-04-01",
+        [("P1030222", 0)]),
+    "1986-artists-magazine-six-ways-to-unify": (
+        "1986-10-artists-magazine-six-ways-to-unify-your-paintings.md", "Magazine", "1986-10-01",
+        [("P1030226", 0)]),
+    "1989-aqueous-89-grumbacher-award": (
+        "1989-10-16-kentucky-watercolor-society-aqueous-89-grumbacher-award.md", "Award", "1989-10-16",
+        [("P1030216", 0)]),
+    "1989-national-watercolor-society-santa-cruz": (
+        "1989-10-23-national-watercolor-society-69th-annual-acceptance-santa-cruz.md", "Letter", "1989-10-23", []),
+    "1993-union-democrat-25th-spring-show": (
+        "1993-04-30-union-democrat-gallery-hosting-25th-spring-show.md", "Newspaper", "1993-04-30",
+        [("P1030242", 0)]),
+    "1994-union-democrat-spring-show": (
+        "1994-04-29-union-democrat-spring-show-to-highlight-new-works.md", "Newspaper", "1994-04-29",
+        [("P1030227", 0)]),
+    "1994-book-club-autumn-shadows": (
+        "1994-07-book-club-flyer-how-to-paint-trees-flowers-and-foliage-autumn-shadows.md", "Flyer", "1994-07-01",
+        [("P1030231", 0)]),
+    "1994-union-democrat-26th-fall-show": (
+        "1994-11-11-union-democrat-jamestown-gallery-hosts-26th-fall-show.md", "Newspaper", "1994-11-11",
+        [("P1030232", 0)]),
+    "1996-union-democrat-28th-spring-show": (
+        "1996-05-03-union-democrat-hutchings-unveils-new-art-at-28th-spring-show.md", "Newspaper", "1996-05-03",
+        [("P1030236", 0)]),
+    "1996-union-democrat-28th-autumn-show": (
+        "1996-11-15-union-democrat-new-works-unveiled-in-28th-autumn-show.md", "Newspaper", "1996-11-15",
+        [("P1030218", 0)]),
+    "1997-union-democrat-spring-show": (
+        "1997-05-02-union-democrat-spring-brings-new-hutchings-show.md", "Newspaper", "1997-05-02",
+        [("P1030239", 0)]),
+    "gallery-advertisement-artwork": (
+        "undated-gallery-advertisement-artwork-add-a-hutchings-watercolor.md", "Ephemera", "1985-01-01",
+        [("P1030229", 0)]),
+})
+
+# Letters and papers were never published; show who they came from instead of "none".
+PUBLISHER = {
+    "1974-watercolor-west-invitation": "Watercolor West",
+    "1977-national-watercolor-society-new-member": "National Watercolor Society",
+    "1981-whos-who-in-american-art": "Who's Who in American Art",
+    "1984-watercolor-usa-springfield": "Springfield Art Museum",
+    "1989-national-watercolor-society-santa-cruz": "National Watercolor Society",
+    "awards-certificates-and-ephemera": "Family papers",
+    "gallery-advertisement-artwork": "Family papers",
+}
+
 DATE_LABEL = {
     "1981-06-01": "1981", "1986-06-01": "about 1986", "1968-01-01": "1968 to 1993",
+    "1984-04-01": "1984", "1986-10-01": "October 1986", "1994-07-01": "July 1994", "1985-01-01": "1980s",
 }
 
 
@@ -146,8 +218,48 @@ def trim_paper(im: Image.Image, pad: int = 40) -> Image.Image:
     return im.crop((max(0, l - pad), max(0, t - pad), min(w, r + pad), min(h, b + pad)))
 
 
+def box_photo(name: str) -> Image.Image:
+    """A 2011 photo of a paper on the dark table: find the sheet and straighten it."""
+    im = ImageOps.exif_transpose(Image.open(BOX / f"{name}.JPG")).convert("RGB")
+    if name in WHOLE_PHOTO:
+        return im
+    a = np.asarray(im)
+    h, w = a.shape[:2]
+    s = 1000 / max(h, w)
+    v = cv2.cvtColor(cv2.resize(a, (int(w * s), int(h * s))), cv2.COLOR_RGB2HSV)[..., 2]
+    _, m = cv2.threshold(cv2.GaussianBlur(v, (5, 5), 0), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    c = max(cs, key=cv2.contourArea)
+    if cv2.contourArea(c) < 0.2 * m.size:
+        return im
+    hull = cv2.convexHull(c)
+    ap = None
+    for eps in np.linspace(0.01, 0.08, 15):
+        ap = cv2.approxPolyDP(hull, eps * cv2.arcLength(hull, True), True)
+        if len(ap) == 4:
+            break
+    if ap is None or len(ap) != 4:
+        ap = cv2.boxPoints(cv2.minAreaRect(c))
+    p = ap.reshape(4, 2).astype(np.float32) / s
+    ssum, d = p.sum(1), np.diff(p, axis=1).ravel()
+    P = np.array([p[ssum.argmin()], p[d.argmin()], p[ssum.argmax()], p[d.argmax()]], np.float32)
+    wt = (np.linalg.norm(P[1] - P[0]) + np.linalg.norm(P[2] - P[3])) / 2
+    ht = (np.linalg.norm(P[3] - P[0]) + np.linalg.norm(P[2] - P[1])) / 2
+    D = np.array([[0, 0], [wt, 0], [wt, ht], [0, ht]], np.float32)
+    out = cv2.warpPerspective(a, cv2.getPerspectiveTransform(P, D), (int(wt), int(ht)), flags=cv2.INTER_AREA)
+    return Image.fromarray(out)
+
+
+def source_exists(scan: str) -> bool:
+    if scan.startswith("P1030"):
+        return (BOX / f"{scan}.JPG").exists()
+    scans = ROOT / "research" / "scans"
+    return scans.exists() and any(p.name.replace(" ", "") == scan.replace(" ", "") for p in scans.iterdir())
+
+
 def upright(scan: str, rot: int) -> Image.Image:
-    im = load(scan)
+    im = box_photo(scan) if scan.startswith("P1030") else load(scan)
     if rot:
         im = im.rotate(rot, expand=True)
     im = ImageOps.autocontrast(im, cutoff=0.2)
@@ -165,12 +277,19 @@ def main() -> int:
         title, meta, body = header_and_body((TRANSCRIPTS / tfile).read_text(encoding="utf-8"))
         title = title.replace("'A blue sk[cut off] in the pu[cut off]", "A blue sky in the puddle")
         d = OUT / slug
-        if d.exists():
-            shutil.rmtree(d)
-        d.mkdir(parents=True)
-        for n, (scan, rot) in enumerate(scans, 1):
-            upright(scan, rot).save(d / f"scan-{n:02d}.jpg", quality=80, optimize=True, progressive=True)
-        pub = meta.get("publication", "")
+        have_sources = all(source_exists(scan) for scan, _ in scans)
+        if have_sources:
+            if d.exists():
+                shutil.rmtree(d)
+            d.mkdir(parents=True)
+            for n, (scan, rot) in enumerate(scans, 1):
+                upright(scan, rot).save(d / f"scan-{n:02d}.jpg", quality=80, optimize=True, progressive=True)
+        elif d.exists():  # scans archived elsewhere: keep the images already built, refresh the text
+            print(f"{slug}: scan sources not found, keeping existing images")
+        else:
+            print(f"{slug}: scan sources not found, skipped")
+            continue
+        pub = PUBLISHER.get(slug) or meta.get("publication", "")
         fm = {
             "title": title,
             "date": date,

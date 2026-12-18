@@ -1,0 +1,11 @@
+{{- /* {{< lesson-boards >}}: every work in "The Lesson Boards" room, shown as its whole board where we have one, linking to its page. */ -}}
+{{- $boards := where (where site.RegularPages "Section" "works") "Params.subjects" "intersect" (slice "The Lesson Boards") -}}
+<div class="board-grid">
+{{- range $boards.ByWeight }}
+  {{- $p := . }}
+  {{- $img := .Resources.GetMatch "board.*" | default (.Resources.GetMatch "painting.*") }}
+  {{- with $img }}{{ with .Process "fit 420x420 webp q78" }}
+  <a href="{{ $p.RelPermalink }}" title="{{ $p.Title }}"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Lesson board: {{ $p.Title }}" loading="lazy"></a>
+  {{- end }}{{ end }}
+{{- end }}
+</div>

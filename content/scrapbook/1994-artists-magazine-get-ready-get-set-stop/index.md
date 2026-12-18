@@ -74,3 +74,11 @@ I think my attitude toward painting and knowing when to quit is expressed well i
 ### Author bio (italic note at end of article, page 59)
 
 It was actually 10 years after LaVere Hutchings studied art in college that he got serious about it and took up studies at the Choinard Art Institute, the Art Students League and the John Pike Watercolor School. He's currently a signature member of the National Watercolor Society, Watercolor West and the Society of Western Artists. He's earned numerous awards for his work, is listed in *Who's Who in American Art*, and has written three watercolor books. Hutchings works from his studio in Jamestown, California.
+
+### Inscription on the family's second copy
+
+A second copy of the first spread, photographed by the family in May 2011 (P1030245), carries a note in blue-violet pen beside the byline:
+
+> Another nice piece!
+> Mary Magnus[?]
+> Editor

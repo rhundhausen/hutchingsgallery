@@ -22,6 +22,8 @@ The jacket promises paintings that "radiate vitality and life." Inside are twent
 
 Watercolor teachers still recommend it to their students, especially for its colour-mixing demonstrations.
 
+The family remembers that North Light planned a second book with him, and that it was dropped when his editor there changed. No manuscript has turned up.
+
 </div>
 </div>
 
@@ -55,6 +57,14 @@ The companion volume: country roads, river bends, falls and reflections. Its cov
 </div>
 </div>
 
+{{< ribbon "The original lesson boards" "class" "ochre" >}}
+
+The family still has the boards he painted for the Walter Foster books. Each one is a single lesson: four small panels taking a scene from pencil drawing to final touches, with his brush painted into the picture to show the stroke, and the finished painting beside them. The publisher photographed the boards and printed them as the pages of the books. His contract for *It's Fun to Paint Old Shacks and Barns*, signed on July 28, 1975, called for a forty-page book to sell for two dollars.
+
+The family photographed the boards in 2011. Click any board to see the finished painting on its own.
+
+{{< lesson-boards >}}
+
 {{< ribbon "In the magazines" "class" "sienna" >}}
 
 He also wrote for the magazines that painters read. The family's copies are in the [scrapbook](/scrapbook/):
@@ -63,6 +73,7 @@ He also wrote for the magazines that painters read. The family's copies are in t
 - "LaVere Hutchings Paints the Mother Lode," *Southwest Art*, January 1983 (not yet in the scrapbook)
 - "LaVere Hutchings: A Love Affair," by Emerson Johnson, *Art West*, March/April 1985
 - "Making Your Colors Work," *The Artist's Magazine*, May 1986
-- "Six Ways to Unify Your Paintings," *The Artist's Magazine*, October 1986 (not yet in the scrapbook)
 - "Beating Foreground Bugaboos," *The Artist's Magazine*, February 1991
 - "Get Ready. Get Set. Stop!" *The Artist's Magazine*, February 1994
+
+Other writers used his paintings to teach too. Ken Hosmer's "Six Ways to Unify Your Paintings" (*The Artist's Magazine*, October 1986) reproduced his *Sonora*. In the 1990s his work appeared in instruction books from Quarto and North Light: *Rainy Morning* on the back cover of Patricia Seligman's *Weather* (1993), three paintings in *One Thousand Watercolor Tips* (1994), and others in *How to Paint Water*, *Painting Shapes and Edges* and *How to Capture Movement in Your Paintings* (1996). A book club flyer of July 1994 used his *Autumn Shadows* to sell Seligman's *How to Paint Trees, Flowers and Foliage*; the original, 22 x 30, hung in the foyer of the Sonora LDS chapel.

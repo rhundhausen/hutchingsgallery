@@ -20,7 +20,14 @@
     <p class="eyebrow"><a href="{{ "works/" | relURL }}#{{ $s.key }}" style="text-decoration:none">{{ $s.name }}</a></p>
     <h1>{{ .Title }}{{ if .Params.untitled }} <small style="font-size:.4em;font-family:var(--caps);letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase;vertical-align:middle">(descriptive title)</small>{{ end }}</h1>
     {{ with .Params.description }}<p class="work-desc">{{ . }}</p>{{ end }}
-    <div class="prose">{{ .Content }}</div>
+    <div class="prose">{{ .Content }}
+    {{- with .Resources.GetMatch "board.*" }}{{ with .Process "fit 1400x1400 webp q82" }}
+    <figure class="lesson-board">
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="The whole lesson board for {{ $.Title }}: four step panels and the finished painting" loading="lazy">
+      <figcaption>The whole lesson board, steps and finished painting</figcaption>
+    </figure>
+    {{- end }}{{ end }}
+    </div>
     {{- if .Params.watermark }}
     <div class="notice">
       <strong>A placeholder image</strong>
@@ -40,12 +47,17 @@
       {{ with .Params.year }}<dt>Date</dt><dd>{{ . }}</dd>{{ end }}
       <dt>Medium</dt><dd>{{ .Params.medium | default "Transparent watercolor" }}</dd>
       {{ with .Params.size }}<dt>Size</dt><dd>{{ . }}{{ if not (findRE `in` .) }} in{{ end }}</dd>{{ end }}
+      {{ with .Params.ref }}<dt>His no.</dt><dd title="The inventory number he gave the painting">{{ . }}</dd>{{ end }}
       {{ with .Params.place }}<dt>Place</dt><dd>{{ . }}</dd>{{ end }}
       {{ with .Params.collection }}<dt>Collection</dt><dd>{{ . }}</dd>{{ end }}
       {{ with .Params.edition }}<dt>Prints</dt><dd>{{ . }}</dd>{{ end }}
       {{ with .Params.published_in }}<dt>Reproduced in</dt><dd>{{ . }}{{ with $.Params.published_page }}, p. {{ . }}{{ end }}</dd>{{ end }}
       {{- if eq .Params.source "internet" }}
       <dt>Image</dt><dd>{{ with .Params.image_page }}<a href="{{ . }}" rel="noopener">{{ $.Params.image_source }}</a>{{ else }}{{ .Params.image_source }}{{ end }}{{ with .Params.image_note }}. {{ . }}{{ end }}</dd>
+      {{- else if eq .Params.source "archive" }}
+      <dt>Image</dt><dd>From the family's first website, hutchingsgallery.com (1999 to 2004). {{ .Params.image_note | default "Photographed from the original" }}</dd>
+      {{- else if eq .Params.source "photo" }}
+      <dt>Image</dt><dd>From the family's photographs of the originals, May 2011. {{ .Params.image_note | default "Straightened and colour-corrected from a photograph of the sheet" }}</dd>
       {{- else if eq .Params.source "family" }}
       <dt>Image</dt><dd>Scanned from the original in the family's collection</dd>
       {{- else }}

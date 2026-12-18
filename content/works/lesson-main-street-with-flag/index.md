@@ -1,0 +1,16 @@
+---
+title: Main Street with Flag
+medium: Transparent watercolor on a lesson board
+subjects:
+- The Lesson Boards
+description: A small town main street of false-front and brick buildings under a stormy grey sky, with an American flag on a pole, a FOR SALE sign beside a wet road in the foreground.
+untitled: true
+source: photo
+photo: P1030279
+catalog_id: FB-0045
+weight: 60
+---
+
+One of the demonstration boards he painted for his Walter Foster lesson books in the later 1970s: the steps of the painting down one side and the finished watercolor beside them. The family photographed the boards in 2011. Which book this one was painted for is not yet known.
+
+Signature, as read from the photograph: Hutchings (dark paint, lower centre of the finished panel, faint against dark foreground).

@@ -3,7 +3,7 @@ title: "Ephemera: award certificates, forms, letterhead, business card and inscr
 date: "1968-01-01"
 date_label: "1968 to 1993"
 clip_kind: "Ephemera"
-publication: "none (family papers, certificates, artwork)"
+publication: "Family papers"
 issue: "various (see each item)"
 scan_notes: "These items are not articles. Their printed and handwritten text is transcribed here because it records dates, addresses and family details. Handwriting is transcribed as written, with capitals kept where the writer used them."
 ---

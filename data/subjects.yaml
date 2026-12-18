@@ -33,11 +33,35 @@
   key: figures
   pigment: Permanent Rose
   hex: "#b3253f"
-  blurb: A cocky banty rooster, poppies, a day at the beach, two friends in folding chairs.
+  blurb: A cocky banty rooster, poppies, a self-portrait, and people painted the way he preferred, from behind.
   cover: banty-rooster
+- name: Abstracts & Experiments
+  key: abstracts
+  pigment: Winsor Blue
+  hex: "#2a2a7a"
+  blurb: Card rooms, crowds and splashes of colour. When he needed a break from the exacting detail of his Westerns, he let the paint run.
+  cover: saturday-night
 - name: Studio & Sketchbook
   key: studio
   pigment: Winsor Green
   hex: "#24594b"
   blurb: Teaching boards, colour studies and quick sketches, the working side of the painter.
   cover: color-wheel
+- name: Toronto, 1968
+  key: toronto
+  pigment: French Ultramarine
+  hex: "#2b33a6"
+  blurb: Streetcars, red-brick corners, the ferry docks and the harbour skyline, painted on a trip to Toronto in July 1968, two years before he gave up the sign business.
+  cover: dundas-and-pembroke-toronto
+- name: The Oil Years
+  key: oils
+  pigment: Burnt Umber
+  hex: "#4a3a33"
+  blurb: From the mid-1950s to the late 1960s he painted almost entirely in oils, in a basement studio after a day at the sign shop. Portraits, still lifes and the West.
+  cover: the-stagecoach
+- name: The Lesson Boards
+  key: lessons
+  pigment: New Gamboge
+  hex: "#ef9b3f"
+  blurb: The original boards for his Walter Foster books. Each one shows four steps, from pencil drawing to final touches, beside the finished painting.
+  cover: lesson-winter-barn-by-the-creek

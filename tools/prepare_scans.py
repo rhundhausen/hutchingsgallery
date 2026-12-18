@@ -89,6 +89,11 @@ def load(name: str) -> Image.Image:
     return Image.open(path).convert("RGB")
 
 
+# Plates the magazine printed back to front (the signature reads in mirror
+# writing); the family's photographs of the originals show the true way round.
+MIRRORED = {"banty-rooster"}
+
+
 def cut(src: str, rot: int, box) -> Image.Image:
     im = load(src)
     if rot:
@@ -130,6 +135,8 @@ def main() -> int:
         if only and slug not in only:
             continue
         im = shrink(tidy(cut(src, rot, box), colour))
+        if slug in MIRRORED:
+            im = ImageOps.mirror(im)
         d = WORKS / slug
         d.mkdir(parents=True, exist_ok=True)
         im.save(d / "painting.jpg", quality=90, optimize=True, progressive=True)

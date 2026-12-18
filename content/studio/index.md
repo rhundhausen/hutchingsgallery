@@ -76,6 +76,16 @@ To avoid "the dreaded overkill," he ran through this checklist at the end of eve
 
 {{< works "texture-studies, quick-sketch-of-a-shack, weathered-buildings" >}}
 
+{{< ribbon "His bookshelf" >}}
+
+He learned by painting, by failing and by studying with other painters, and he also learned from books. Part of his art library survives with the family, and his signature is inside the cover of many of the books.
+
+The oldest is a 1927 English manual, *The Technique of Water-Colour Painting* by Leonard Richmond and J. Littlejohns, its colour plates pasted in by hand, with "M.L. Hutchings" (Marion LaVere) lettered inside the cover and on the title page.
+
+The signed books read like a roll call of the watercolor teachers of his day: Edgar Whitney's *Watercolor: The Hows and Whys* (1958), Mario Cooper's *Watercolor by Design* (1980), Claude Croney's *My Way with Watercolor*, Charles Reid's book on portrait painting in watercolor, Ray Prohaska's *A Basic Course in Design* (1980), Franklin Jones's *Painting Nature* (1985) and Albert Michini's *The Artist and the Camera*. Beside them stood the masters: *Andrew Wyeth*, the Boston Museum of Fine Arts catalogue of 1970, and *Winslow Homer Watercolors*. Fritz Henning sent him a copy of *Drawing and Painting with Ink* (1986) with a signed note and a letter tucked inside.
+
+He kept the National Watercolor Society's annual exhibition catalogues too. Those for 1992 and 1993 list him among the society's members.
+
 {{< ribbon "The watercolor school" "class" "sienna" >}}
 
 Students came to Jamestown for a week at a time, Monday to Friday. At the end, each one took home a certificate he had designed himself: *Hutchings Watercolor School, est. 1979 to help you become a better artist*, presented "for having completed ___ hours of training in the technique of watercolor painting." The best of them received the LaVere Hutchings Watercolor Award, with its gold seal and blue ribbon, "for your contribution to the wonderful world of watercolor."

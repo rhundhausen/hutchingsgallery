@@ -14,8 +14,11 @@ weight: 5
 also_seen:
 - site: Great Big Canvas
   page: https://www.greatbigcanvas.com/view/splitting-the-herd,1933695/
+ref: 81-1830
 ---
 
 {{< in-his-words >}}
 Gaylen Manzoni and his foreman, Roberto, are in deep discussion about dividing the cattle. Strong light and shadow create a typical early morning ranch scene.
 {{< /in-his-words >}}
+
+One of his largest watercolors, and one he counted among his five most important. It was also issued as a signed print.

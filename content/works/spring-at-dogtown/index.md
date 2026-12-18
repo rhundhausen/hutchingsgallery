@@ -11,4 +11,6 @@ image_page: https://www.greatbigcanvas.com/view/spring-at-dogtown-by-lavere-hutc
 watermark: false
 weight: 50
 image_note: Flattened from the print seller's picture of a stretched canvas, which trims a little from each edge
+size: 15 x 22
+ref: 92-2791
 ---

@@ -11,4 +11,8 @@ image_page: https://www.greatbigcanvas.com/view/down-pour-by-lavere-hutchings,21
 watermark: false
 weight: 50
 image_note: Flattened from the print seller's picture of a stretched canvas, which trims a little from each edge
+size: 11 x 14
+alt_titles:
+- Summer Downpour
+ref: 92-2813
 ---

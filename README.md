@@ -41,7 +41,7 @@ year: 1985
 medium: "Transparent watercolor"
 size: "22 x 30"
 subjects: ["Barns & Back Roads"]   # a name from data/subjects.yaml
-source: family                     # family, scan or internet
+source: family                     # family, scan, internet, archive or photo
 featured: true                     # shows on the home page
 weight: 1                          # lower sorts first
 ---
@@ -63,14 +63,27 @@ Python 3 with Pillow, PyMuPDF, PyYAML, NumPy and OpenCV
   paintings out of dealers' photos of framed originals using hand-measured corners, and records
   duplicate listings under "Also listed at". `tools/flatten_canvas.py` holds the image geometry.
   For a later batch, copy this script and fill in its tables.
+- `python tools/import_oldsites.py` imports from the family's old hutchingsgallery.com sites
+  (`research/old websites/`): clean photographs of the originals (`source: archive`), sizes, his
+  own inventory numbers (`ref`, shown as "His no.") and the family's notes. It leaves out the
+  nudes and the photos in `Gallery 7/private` on purpose.
 - `python tools/prepare_scans.py [names...]` crops paintings and portraits out of the scans in
   `research/scans/`.
-- `python tools/build_scrapbook.py` rebuilds the scrapbook pages from `research/transcripts/` and
-  the scans.
+- `python tools/import_box2011.py [slugs...]` imports the family's May 2011 photographs of the
+  originals in `research/box2011/` (`source: photo`): the Toronto watercolors of 1968, the early
+  oils, the crowd pieces and the Walter Foster lesson boards. It straightens each painting from the
+  hand-measured corners in `tools/box2011_corners.json`, colour-corrects it from the white paper or
+  board around it, and saves `board.jpg` beside `painting.jpg` when the whole lesson board is in
+  frame. Titles, rooms and dates are in `tools/box2011_catalog.py`, which also lists what was left
+  out and why (the nudes, a duplicate, pieces that are probably not his). The per-batch notes the
+  corners came from are in `research/notes/box2011/`.
+- `python tools/build_scrapbook.py` rebuilds the scrapbook pages from `research/transcripts/`, the
+  scans and the 2011 box photos. If a scan is no longer in `research/scans/`, the entry keeps the
+  images already built and only its text is refreshed.
 
 ## Before publishing
 
-- 15 of the 66 gallery images come from Getty Images, Bridgeman and similar sites and carry watermarks. They are
+- 4 of the 239 gallery images come from Getty Images, Bridgeman and similar sites and carry watermarks. They are
   placeholders until the family has clean photographs.
 - The scrapbook reproduces full newspaper and magazine articles. The family owns the clippings,
   but the publishers may still hold copyright; consider asking them or trimming to excerpts before

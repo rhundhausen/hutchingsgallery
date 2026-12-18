@@ -11,4 +11,10 @@ image_page: https://www.greatbigcanvas.com/view/golden-autumn-by-lavere-hutching
 watermark: false
 weight: 50
 image_note: Flattened from the print seller's picture of a stretched canvas, which trims a little from each edge
+size: 10½ x 14½
+alt_titles:
+- Autumn Song
+ref: 83-2062
 ---
+
+The family's gallery called it *Autumn Song* and showed it as the cover image of *Make Your Watercolors Sing* (North Light).

@@ -19,3 +19,5 @@ also_seen:
 {{< in-his-words >}}
 One of the joys of my life was the creation of this "Macho Bird." He is cocky, self-assured and alert, a real lady's man. (I don't show his little wife and chicks that are following behind.)
 {{< /in-his-words >}}
+
+When a well-known wine company asked to use the painting on a label, he marked it "not for sale": a devout Latter-day Saint, he did not want his rooster selling wine.
