@@ -57,7 +57,7 @@
       {{- else if eq .Params.source "archive" }}
       <dt>Image</dt><dd>From the family's first website, hutchingsgallery.com (1999 to 2004). {{ .Params.image_note | default "Photographed from the original" }}</dd>
       {{- else if eq .Params.source "photo" }}
-      <dt>Image</dt><dd>From the family's photographs of the originals, May 2011. {{ .Params.image_note | default "Straightened and colour-corrected from a photograph of the sheet" }}</dd>
+      <dt>Image</dt><dd>From the family's photographs of the originals, {{ .Params.photo_date | default "May 2011" }}. {{ .Params.image_note | default "Straightened and colour-corrected from a photograph of the sheet" }}</dd>
       {{- else if eq .Params.source "family" }}
       <dt>Image</dt><dd>Scanned from the original in the family's collection</dd>
       {{- else }}

@@ -92,6 +92,8 @@ His days had a shape. *Art West* found him at sunrise, still in his pajamas, jog
 
 "My wife is the inspiration and I am the perspiration," he liked to say. "I paint and teach, and she manages the business." Anne ran the gallery, kept the books and made the visitors welcome. "It doesn't hurt to have someone of Anne's qualities pushing me," he said in 1990. "I tell her all the time, this is a fifty-fifty partnership, and I'm only responsible for half of it." Anne saw it a little differently: "I watched his talent mature, but talent was only one percent of it. It's dedication and desire."
 
+{{< figure src="images/anne-and-lavere-gallery-1986.jpg" width="1100" class="taped polaroid tilt-r" style="max-width:34rem;margin-inline:auto" caption="LaVere and Anne in the Jamestown gallery, January 1986" alt="LaVere, in glasses and a brown jacket, and Anne, in a blue dress, sitting side by side in the gallery with his framed watercolors on the wall behind them" >}}
+
 The move to the country had been what Anne wanted, their children wrote, and she was his best critic, gently steering him toward or away from a style or a colour scheme. "He was not a man to take orders, or hear criticism. He could take it from Anne."
 
 The Mother Lode gave him a lifetime of subjects. "I like the morning light hitting an old building, then to have someone walk by. I like to put people in my scenes. I don't like a lonely picture."
@@ -122,7 +124,11 @@ LaVere signed magazines for his children the way other men sign birthday cards. 
 
 </div>
 
-Their daughter Jeanne died in 1988. Anne died in June 1997, a few weeks after the twenty-ninth spring show and after fifty-seven years of marriage, and his children felt she took most of his passion for living with her. He painted on alone for two more years, fiercely independent, but the work, they wrote, "lost its color."
+Their daughter Jeanne died in 1988. Two years later, in August 1990, LaVere and Anne celebrated their fiftieth wedding anniversary.
+
+{{< figure src="images/anne-and-lavere-1990.jpg" width="1000" class="polaroid tilt-l" style="max-width:22rem;margin-inline:auto" caption="Anne and LaVere, fiftieth anniversary, 1990" alt="Anne, in a pink blouse, with her arms around LaVere, in a dark suit and glasses, in a studio portrait" >}}
+
+Anne died in June 1997, a few weeks after the twenty-ninth spring show and nearly fifty-seven years after their wedding, and his children felt she took most of his passion for living with her. He painted on alone for two more years, fiercely independent, but the work, they wrote, "lost its color."
 {{< /chapter >}}
 
 {{< chapter n="7" mark="Legacy" id="legacy" >}}

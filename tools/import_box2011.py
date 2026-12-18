@@ -102,7 +102,7 @@ def write(path: Path, fm: dict, body: str):
 
 
 OWNED = ("title", "year", "medium", "size", "place", "subjects", "description", "untitled",
-         "source", "image_note", "catalog_id", "photo", "weight", "alt_titles")
+         "source", "image_note", "catalog_id", "photo", "photo_date", "weight", "alt_titles")
 
 
 def main() -> int:
@@ -114,6 +114,9 @@ def main() -> int:
             continue
         n = w["photo"]
         c = corners[str(n)]
+        if not (PHOTOS / f"P1030{n}.JPG").exists():
+            print(f"{slug}: P1030{n}.JPG not in {PHOTOS}, skipped")
+            continue
         a = load(n)
         ref = None if c.get("kind") == "oil" else white_reference(a, c.get("board_quad") or c["quad"])
         bundle = WORKS / slug
@@ -123,6 +126,18 @@ def main() -> int:
             save(correct(warp(a, c["board_quad"]), ref), bundle / "board.jpg", BOARD_SIDE, c.get("rot", 0))
         elif (bundle / "board.jpg").exists():
             (bundle / "board.jpg").unlink()
+
+        if w.get("image_only"):  # a better image of a work already on the site: keep its page, swap the picture
+            index = bundle / "index.md"
+            old, body = split(index)
+            old.update({"source": "photo", "photo": f"P1030{n}", "photo_date": w.get("photo_date")})
+            old.pop("image_note", None)
+            old.pop("watermark", None)
+            if w.get("image_note"):
+                old["image_note"] = w["image_note"]
+            write(index, {k: v for k, v in old.items() if v not in (None, "", [])}, body)
+            print(f"{slug:48s} P1030{n} (image only)")
+            continue
 
         fm = {
             "title": w["title"],
@@ -137,6 +152,7 @@ def main() -> int:
             "source": "photo",
             "image_note": w.get("image_note"),
             "photo": f"P1030{n}",
+            "photo_date": w.get("photo_date"),
             "catalog_id": f"FB-{i:04d}",
             "weight": w.get("weight", 60),
         }

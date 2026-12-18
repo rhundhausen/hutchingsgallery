@@ -3992,5 +3992,280 @@
   "medium_guess": "oil on canvas board, palette-knife impasto",
   "quality": "fair",
   "notes": "Photographed at a strong angle, so the board is heavily keystoned. The right side runs off the photo (BR extrapolated to x 3815) and the bottom left corner slightly off (x -32), so wedges at the right edge and lower left are missing. Bottom edge is frayed canvas. Another board or paper lies under the bottom edge, outside the quad."
+ },
+ "136": {
+  "quad": [
+   [
+    1071.699951171875,
+    692.7000122070312
+   ],
+   [
+    2747.800048828125,
+    658.0999755859375
+   ],
+   [
+    2720.39990234375,
+    1983.5
+   ],
+   [
+    1060.0,
+    1921.5
+   ]
+  ],
+  "rot": 0,
+  "kind": "held",
+  "board_quad": null,
+  "subject": "",
+  "notes": "Quad found by matching the site's existing image of streetlights (SIFT and RANSAC homography)."
+ },
+ "144": {
+  "quad": [
+   [
+    971.7000122070312,
+    864.7000122070312
+   ],
+   [
+    2739.60009765625,
+    988.0999755859375
+   ],
+   [
+    2972.10009765625,
+    2101.89990234375
+   ],
+   [
+    884.0,
+    2210.60009765625
+   ]
+  ],
+  "rot": 0,
+  "kind": "held",
+  "board_quad": null,
+  "subject": "",
+  "notes": "Quad found by matching the site's existing image of saturday-night (SIFT and RANSAC homography)."
+ },
+ "146": {
+  "quad": [
+   [
+    1005.2999877929688,
+    725.9000244140625
+   ],
+   [
+    2563.300048828125,
+    748.5999755859375
+   ],
+   [
+    2636.800048828125,
+    1931.0999755859375
+   ],
+   [
+    725.5999755859375,
+    1818.9000244140625
+   ]
+  ],
+  "rot": 0,
+  "kind": "held",
+  "board_quad": null,
+  "subject": "",
+  "notes": "Quad found by matching the site's existing image of the-searchers (SIFT and RANSAC homography)."
+ },
+ "151": {
+  "quad": [
+   [
+    928.7000122070312,
+    493.70001220703125
+   ],
+   [
+    2669.5,
+    425.5
+   ],
+   [
+    2789.5,
+    2425.39990234375
+   ],
+   [
+    832.0,
+    2392.800048828125
+   ]
+  ],
+  "rot": 0,
+  "kind": "held",
+  "board_quad": null,
+  "subject": "",
+  "notes": "Quad found by matching the site's existing image of grandpa (SIFT and RANSAC homography)."
+ },
+ "152": {
+  "quad": [
+   [
+    2815.89990234375,
+    746.5
+   ],
+   [
+    2937.10009765625,
+    2189.10009765625
+   ],
+   [
+    842.4000244140625,
+    2237.89990234375
+   ],
+   [
+    908.5,
+    721.2000122070312
+   ]
+  ],
+  "rot": 0,
+  "kind": "held",
+  "board_quad": null,
+  "subject": "",
+  "notes": "Quad found by matching the site's existing image of morning-paper (SIFT and RANSAC homography)."
+ },
+ "162": {
+  "quad": [
+   [
+    698.9000244140625,
+    816.5999755859375
+   ],
+   [
+    1927.699951171875,
+    852.5999755859375
+   ],
+   [
+    1932.300048828125,
+    2548.199951171875
+   ],
+   [
+    664.0,
+    2558.699951171875
+   ]
+  ],
+  "rot": 0,
+  "kind": "framed",
+  "board_quad": null,
+  "subject": "",
+  "notes": "Quad found by matching the site's existing image of sunshine (SIFT and RANSAC homography)."
+ },
+ "134": {
+  "quad": [
+   [
+    1370,
+    1193
+   ],
+   [
+    2552,
+    1177
+   ],
+   [
+    2563,
+    1930
+   ],
+   [
+    1068,
+    1852
+   ]
+  ],
+  "rot": 0,
+  "kind": "sheet",
+  "board_quad": null,
+  "subject": "A cowboy in a white hat and chaps holds the reins of a saddled sorrel horse in a muddy ranch yard, with a weathered shed behind and riders in the distance.",
+  "notes": ""
+ },
+ "154": {
+  "quad": [
+   [
+    299,
+    17
+   ],
+   [
+    3151,
+    17
+   ],
+   [
+    3151,
+    2189
+   ],
+   [
+    348,
+    2156
+   ]
+  ],
+  "rot": 0,
+  "kind": "held",
+  "board_quad": null,
+  "subject": "A beach at Carmel under a pale sky: figures walk along the wet sand and shallows toward the sea, beside a headland of windswept cypress and autumn brush.",
+  "notes": "Held in two hands; the left and right edges are cropped a little inside the sheet where the fingers overlap it, and the top edge runs out of the frame."
+ },
+ "157": {
+  "quad": [
+   [
+    433,
+    515
+   ],
+   [
+    3183,
+    502
+   ],
+   [
+    3302,
+    2573
+   ],
+   [
+    307,
+    2577
+   ]
+  ],
+  "rot": 0,
+  "kind": "sheet",
+  "board_quad": null,
+  "subject": "A weathered shingle-roofed frame house with a porch and hollyhocks, a woman with a child standing in the sunlit yard, a hen in the foreground and puddles in the road.",
+  "notes": ""
+ },
+ "160": {
+  "quad": [
+   [
+    395,
+    709
+   ],
+   [
+    2093,
+    744
+   ],
+   [
+    2135,
+    3017
+   ],
+   [
+    442,
+    3116
+   ]
+  ],
+  "rot": 0,
+  "kind": "sheet",
+  "board_quad": null,
+  "subject": "Head-and-shoulders portrait of a smiling older woman with dark curled hair, cat-eye glasses, pearl earrings and a triple strand of pearls, in a green dress against a warm brown ground.",
+  "notes": "Pastel or oil under a plastic sleeve, so there is some sheen."
+ },
+ "161": {
+  "quad": [
+   [
+    700,
+    866
+   ],
+   [
+    1962,
+    891
+   ],
+   [
+    1933,
+    2680
+   ],
+   [
+    713,
+    2698
+   ]
+  ],
+  "rot": 0,
+  "kind": "sheet",
+  "board_quad": null,
+  "subject": "A man in a peaked tan cap and glasses, smoking a cigar, in a checked tweed jacket, painted in loose strokes against a green ground.",
+  "notes": "Matted behind glass with a green outer mat and gilt liners; the quad is the painting inside the inner window."
  }
 }

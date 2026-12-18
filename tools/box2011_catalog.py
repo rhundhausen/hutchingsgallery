@@ -156,6 +156,28 @@ for n, (slug, title) in BOARDS.items():
         extra["year"] = 1976
     ROWS.append((n, "lesson-" + slug, title, LES, extra.pop("year", None), True, extra))
 
+# The family's photographs of April 23 and May 4, 2011 (P1030134 to P1030163), taken while
+# going through the paintings. Family members appear in most of them; only the paintings are used.
+WES = "Ranch & Range"
+APR, MAY = "April 2011", "May 2011"
+ROWS += [
+    (134, "cowboy-and-sorrel-horse", "Cowboy and Sorrel Horse", WES, None, True, {"photo_date": APR}),
+    (154, "carmel-beach", "Carmel", COA, None, False, {"photo_date": APR,
+     "image_note": "Straightened from a photograph of the sheet held up by hand, so a little is cropped at the edges",
+     "body": "Lettered \"CARMEL\" under the signature. Not the same painting as the [*Carmel*](/works/carmel/) of the mission."}),
+    (157, "frame-house-with-hollyhocks", "Frame House with Hollyhocks", BAR, None, True, {"photo_date": APR}),
+    (160, "portrait-of-a-woman-in-pearls", "Portrait of a Woman in Pearls", FIG, None, True,
+     {"photo_date": MAY, "medium": "Pastel", "image_note": "From a photograph through a plastic sleeve"}),
+    (161, "man-with-a-cigar", "Man with a Cigar", FIG, None, True, {"photo_date": MAY}),
+    # better images of works already on the site
+    (136, "streetlights", "Streetlights", None, None, False, {"photo_date": APR, "image_only": True, "inset": 2}),
+    (144, "saturday-night", "Saturday Night", None, None, False, {"photo_date": APR, "image_only": True, "inset": 2}),
+    (146, "the-searchers", "The Searchers", None, None, False, {"photo_date": APR, "image_only": True, "inset": 2}),
+    (151, "grandpa", "Grandpa", None, None, False, {"photo_date": APR, "image_only": True, "inset": 2}),
+    (152, "morning-paper", "Morning Paper", None, None, False, {"photo_date": APR, "image_only": True, "inset": 2}),
+    (162, "sunshine", "Sunshine", None, None, False, {"photo_date": MAY, "image_only": True, "inset": 2}),
+]
+
 LESSON_TEXT = ("One of the demonstration boards he painted for his Walter Foster lesson books in the "
                "later 1970s: the steps of the painting down one side and the finished watercolor beside "
                "them. The family photographed the boards in 2011. Which book this one was painted for is "

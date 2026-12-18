@@ -231,12 +231,25 @@ which is kept outside the repo.
 - [ ] Was the first Foster book published under the contract title "It's Fun to Paint Old Shacks
   and Barns", and in what year did it actually appear?
 
+#### From the family's photos of April and May 2011
+
+- [ ] **Anniversary party photos.** Two scans from the August 1990 fiftieth anniversary
+  ("...Aug 1990 5" and "6") show Anne with a man in a plaid shirt, without glasses. Is that
+  LaVere? They are not on the site until someone confirms.
+- [ ] **Portrait of a Woman in Pearls** (P1030160). Who is she: Anne, his mother, or a commission?
+  Is it pastel, and is it his?
+- [ ] **Man with a Cigar** (P1030161) and **Cowboy and Sorrel Horse** (P1030134), **Frame House
+  with Hollyhocks** (P1030157): real titles?
+- [ ] **Carmel.** A beach scene lettered "CARMEL" (P1030154) is a different painting from the
+  mission *Carmel*. Which one was in the 1994 spring and fall shows?
+
 ## Settled
 
 - Death year is 1999 (June 17), not 1998 as AskART, Invaluable and 1stDibs say; age 80, not 81.
 - The third book is *Make Your Watercolors Sing*, not *Let Your Watercolors Sing*.
 - The Walter Foster titles are the "It's Fun to Paint" ones printed on the covers.
 - The surname is Hutchings, not Hutchins.
+- They married in August 1940: the family's photos of the fiftieth anniversary are dated August 1990.
 - *It's Fun to Paint Roads & Rivers* is Walter Foster no. 185 (printed on the cover).
 - *Banty Rooster*: the magazine printed it mirrored; the site shows it the right way round, as in
   the family's photographs of the original.
