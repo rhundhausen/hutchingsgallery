@@ -1,11 +1,36 @@
-# Open questions and decisions
+# Backlog
 
-This file tracks the choices made while building the site and the questions still waiting for
-an answer from the family. When one is settled, move it to "Settled" with the answer, or delete it.
-The research notes behind most of these are in `research/LaVere Hutchings A biography.md`
-(section "Conflicts in the record and open questions").
+Work still to do on the site, and the questions still waiting for an answer from the family.
+When a to-do is done, delete it. When a question is settled, move it to "Settled" with the answer,
+or delete it. The research notes behind most of the questions are in
+`research/LaVere Hutchings A biography.md` (section "Conflicts in the record and open questions"),
+which is kept outside the repo.
 
-## Decisions for the family
+## To do
+
+- [ ] **Letter images.** The 1974 Watercolor West letter, the 1977 NWS welcome letter and the 1989
+  NWS *Santa Cruz* letter are transcription only, because their letterheads carry home addresses.
+  With the family's photos P1030219, P1030221 and P1030223 (archived with the 2011 box), add
+  copies with the addresses blacked out (`tools/build_scrapbook.py`).
+- [ ] **Business card address.** The "Awards, certificates and ephemera" scrapbook entry quotes his
+  1970s business card, with the Whittier home address and phone number. Remove it, to match the
+  1974 letter?
+- [ ] **Python cache.** `tools/__pycache__/` is tracked in git. Untrack it and add it to
+  `.gitignore`.
+- [ ] **Mobile check.** The new Toronto, Oil Years and Lesson Boards rooms, the lesson board pages
+  and the His Life intro have only been checked at desktop width. Check them on a phone.
+- [ ] **Better photographs.** When retakes of the blurred or glare-hit 2011 photos arrive (see
+  "Pictures wanted"), add their corners to `tools/box2011_corners.json` and rerun
+  `tools/import_box2011.py` for those works.
+- [ ] **Real titles.** When the family identifies a work with a descriptive title, change its
+  title in `tools/box2011_catalog.py` (or the page) and drop `untitled`.
+- [ ] **Before going public.** Settle the scrapbook copyright question, replace the watermarked
+  placeholders, and set `baseURL` and `params.contactEmail` in `hugo.toml` (see "Decisions for
+  the family").
+
+## Questions
+
+### Decisions for the family
 
 - [ ] **The nudes.** The old websites had six nudes: *Anne*, *Rivka*, *Rivka Posing*, *Maria*,
   *Jeannie* and one untitled. They are left off the site. One is titled after his wife, and
@@ -21,8 +46,6 @@ The research notes behind most of these are in `research/LaVere Hutchings A biog
   and what is it called?
 - [ ] **Scrapbook copyright.** The scrapbook reproduces full newspaper and magazine articles.
   Ask the publishers, or trim to excerpts, before the site goes public?
-- [ ] **Award certificates.** Six lettered award certificates in the scans are not yet in the
-  scrapbook's Keepsakes. Add them? The scans are in `research/to-do/award-certificates/`.
 - [ ] **Contact button.** `params.contactEmail` in `hugo.toml` is empty, so the site has no
   contact link. Which address, if any, should visitors use?
 - [ ] **Web address.** `baseURL` in `hugo.toml` is still a placeholder. What domain will it use?
@@ -31,7 +54,7 @@ The research notes behind most of these are in `research/LaVere Hutchings A biog
   photos from September 2005 of a Dan Muller painting and a locomotive painting. They are not
   used. Is the locomotive painting LaVere's?
 
-## Pictures wanted
+### Pictures wanted
 
 - [ ] **Watermarked placeholders** (only agency previews found): *A Day at the Beach*, *Along the
   River*, *Digging/Boys at Work*, *Pursuit*.
@@ -44,7 +67,7 @@ The research notes behind most of these are in `research/LaVere Hutchings A biog
   Flickr album of a "missing box". Where are they now? They are the likeliest source for the
   pictures above and for unpublished work.
 
-## Conflicts in the record
+### Conflicts in the record
 
 | Question | What the sources say | Current reading on the site |
 | --- | --- | --- |
@@ -64,7 +87,7 @@ The research notes behind most of these are in `research/LaVere Hutchings A biog
 | *Melting Snow* | Website: opened an *American Artist* article (1988). CD-ROM: "feb 83 sw art" | Both mentioned |
 | Sizes | Magazine sizes (image) often differ from the inventory (sheet or mat), e.g. *Splitting the Herd* 26 x 37 vs 33 x 43½, *Banty Rooster* 14½ x 22 vs 16 x 21½ | Magazine size kept where one exists |
 
-## Research questions
+### Research questions
 
 - [ ] What do his inventory numbers mean? They look like year-number (81-1817), but *At Rest* is
   81-1817 and was a Hallmark card in 1981, while the family dates his Santa Monica work to the
@@ -186,7 +209,7 @@ The research notes behind most of these are in `research/LaVere Hutchings A biog
   but 1993 is printed as the 25th and the later shows count on from that. Misprint, or a change
   in the count?
 
-### From the 2011 papers
+#### From the 2011 papers
 
 - [ ] Where is *Young Lovers* now? It was bought by Santa Fe Federal Savings and Loan, San
   Bernardino, in 1974; the bank was later absorbed.
@@ -225,5 +248,8 @@ The research notes behind most of these are in `research/LaVere Hutchings A biog
 - He was a member of the National Watercolor Society: the 1992 and 1993 NWS annual exhibition
   catalogues in his library list him (page 32). Whether he was a *signature* member is still open.
 - The short blog bio from 2011 gives 1918 to 1998; that is the same wrong death year.
+- The six award certificate scans that were left over (the hand-drawn Hutchings Art Award, the
+  "Est. 1968" paste-up in two halves, the seal proof and the blue-ribbon and gold-seal blanks) are
+  now in the scrapbook's "Awards, certificates and ephemera" entry.
 - Personal details from the old websites (visitor log, domain registration, crate locations in
   the inventory) are not published.

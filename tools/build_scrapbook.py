@@ -104,8 +104,11 @@ ITEMS = {
     "awards-certificates-and-ephemera": (
         "undated-ephemera-awards-forms-inscriptions.md", "Ephemera", "1968-01-01",
         [("Watercolors Black award #3.png", 270), ("Art Award Right Side.png", 0), ("Art Award Left Side.png", 180),
+         ("Watercolors Black Award.png", 90), ("Hutchings certificate left side.png", 180),
+         ("Hutchings certificate right side.png", 0),
          ("Watercolors award #2.png", 90), ("Watercolors award.png", 90), ("Watercolors Blue Award.png", 90),
          ("Watercolors award sketch.png", 90), ("Hutchings Award.png", 0),
+         ("Watercolors Black award #2.png", 90), ("Watercolor award.pdf", 270), ("Watercolors Award.pdf", 90),
          ("Gallery and Watercoloring school form.png", 180), ("Watercolor Workshop form.pdf", 270),
          ("Watercolors business card.png", 270)]),
 }
