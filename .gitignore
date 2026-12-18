@@ -6,3 +6,7 @@ desktop.ini
 
 # Source material (scans, downloads, notes). Kept locally, never committed or published.
 /research/
+
+# Python bytecode caches
+__pycache__/
+*.pyc

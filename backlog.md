@@ -15,8 +15,6 @@ which is kept outside the repo.
 - [ ] **Business card address.** The "Awards, certificates and ephemera" scrapbook entry quotes his
   1970s business card, with the Whittier home address and phone number. Remove it, to match the
   1974 letter?
-- [ ] **Python cache.** `tools/__pycache__/` is tracked in git. Untrack it and add it to
-  `.gitignore`.
 - [ ] **Mobile check.** The new Toronto, Oil Years and Lesson Boards rooms, the lesson board pages
   and the His Life intro have only been checked at desktop width. Check them on a phone.
 - [ ] **Better photographs.** When retakes of the blurred or glare-hit 2011 photos arrive (see
