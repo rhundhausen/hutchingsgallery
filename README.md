@@ -78,8 +78,9 @@ Python 3 with Pillow, PyMuPDF, PyYAML, NumPy and OpenCV
   out and why (the nudes, a duplicate, pieces that are probably not his). The per-batch notes the
   corners came from are in `research/notes/box2011/`.
 - `python tools/build_scrapbook.py` rebuilds the scrapbook pages from `research/transcripts/`, the
-  scans and the 2011 box photos. If a scan is no longer in `research/scans/`, the entry keeps the
-  images already built and only its text is refreshed.
+  scans, the 2011 box photos and the family's January 2014 photos of the framed scrapbook boards
+  (`research/photos-2014/`, cut out with the crop boxes in `CROPS_2014`). If a scan is no longer
+  there, the entry keeps the images already built and only its text is refreshed.
 
 ## Before publishing
 

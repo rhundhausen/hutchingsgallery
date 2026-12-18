@@ -9,7 +9,8 @@ Transcripts come from research/transcripts/*.md (one per article). Scans come
 from research/scans; rotations are listed here because many pages were laid
 on the scanner sideways or upside down. Names starting "P1030" are the family's
 May 2011 photographs in research/box2011: the paper is found against the dark
-table and straightened before use.
+table and straightened before use. Names in CROPS_2014 are cut from the family's
+January 2014 photographs in research/photos-2014.
 
 Run from the repo root:  python tools/build_scrapbook.py
 Re-running overwrites the generated bundles.
@@ -33,6 +34,18 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 TRANSCRIPTS = ROOT / "research" / "transcripts"
 BOX = ROOT / "research" / "box2011"
+PHOTOS_2014 = ROOT / "research" / "photos-2014"
+# The family's January 2014 photos of the framed boards, straight on against a wall: a crop box is enough.
+# name: (photo, (left, top, right, bottom)) in pixels of the 6000x4000 photo
+CROPS_2014 = {
+    "bee-1983-top": ("DSC_0116", (1040, 0, 5260, 2050)),
+    "bee-1983-bottom": ("DSC_0116", (1040, 1950, 5260, 3880)),
+    "ud-1995-looks-back": ("DSC_0157", (600, 40, 2960, 2780)),
+    "ud-1995-weekend-cover": ("DSC_0157", (3180, 40, 5580, 2780)),
+    "ud-1995-gadabout": ("DSC_0157", (1880, 2840, 4460, 4000)),
+    "art-competition-handbook": ("DSC_0167", (180, 80, 5600, 3800)),
+    "day-on-the-pier-labels": ("DSC_0155", (2600, 900, 3600, 3300)),
+}
 WHOLE_PHOTO = {"P1030214"}  # a large grey board that fills the frame: no table to find it against
 OUT = ROOT / "content" / "scrapbook"
 MAX_SIDE = 1900
@@ -162,6 +175,18 @@ ITEMS.update({
     "1997-union-democrat-spring-show": (
         "1997-05-02-union-democrat-spring-brings-new-hutchings-show.md", "Newspaper", "1997-05-02",
         [("P1030239", 0)]),
+    "1983-modesto-bee-wins-as-author": (
+        "1983-01-16-modesto-bee-lode-watercolorist-wins-as-author-too.md", "Newspaper", "1983-01-16",
+        [("bee-1983-top", 0), ("bee-1983-bottom", 0)]),
+    "1986-art-competition-handbook-cover": (
+        "1986-north-light-art-competition-handbook-cover.md", "Book cover", "1986-01-02",
+        [("art-competition-handbook", 0)]),
+    "1987-studio-labels-day-on-the-pier": (
+        "1987-studio-labels-day-on-the-pier.md", "Ephemera", "1987-01-01",
+        [("day-on-the-pier-labels", 0)]),
+    "1995-union-democrat-looks-back": (
+        "1995-11-10-union-democrat-hutchings-looks-back-over-career.md", "Newspaper", "1995-11-10",
+        [("ud-1995-looks-back", 0), ("ud-1995-weekend-cover", 0), ("ud-1995-gadabout", 0)]),
     "gallery-advertisement-artwork": (
         "undated-gallery-advertisement-artwork-add-a-hutchings-watercolor.md", "Ephemera", "1985-01-01",
         [("P1030229", 0)]),
@@ -176,11 +201,13 @@ PUBLISHER = {
     "1989-national-watercolor-society-santa-cruz": "National Watercolor Society",
     "awards-certificates-and-ephemera": "Family papers",
     "gallery-advertisement-artwork": "Family papers",
+    "1987-studio-labels-day-on-the-pier": "Family papers",
 }
 
 DATE_LABEL = {
     "1981-06-01": "1981", "1986-06-01": "about 1986", "1968-01-01": "1968 to 1993",
     "1984-04-01": "1984", "1986-10-01": "October 1986", "1994-07-01": "July 1994", "1985-01-01": "1980s",
+    "1986-01-02": "about 1986", "1987-01-01": "1987",
 }
 
 
@@ -255,6 +282,8 @@ def box_photo(name: str) -> Image.Image:
 
 
 def source_exists(scan: str) -> bool:
+    if scan in CROPS_2014:
+        return (PHOTOS_2014 / f"{CROPS_2014[scan][0]}.JPG").exists()
     if scan.startswith("P1030"):
         return (BOX / f"{scan}.JPG").exists()
     scans = ROOT / "research" / "scans"
@@ -262,7 +291,11 @@ def source_exists(scan: str) -> bool:
 
 
 def upright(scan: str, rot: int) -> Image.Image:
-    im = box_photo(scan) if scan.startswith("P1030") else load(scan)
+    if scan in CROPS_2014:
+        name, box = CROPS_2014[scan]
+        im = ImageOps.exif_transpose(Image.open(PHOTOS_2014 / f"{name}.JPG")).convert("RGB").crop(box)
+    else:
+        im = box_photo(scan) if scan.startswith("P1030") else load(scan)
     if rot:
         im = im.rotate(rot, expand=True)
     im = ImageOps.autocontrast(im, cutoff=0.2)

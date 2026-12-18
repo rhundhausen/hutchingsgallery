@@ -243,6 +243,21 @@ which is kept outside the repo.
 - [ ] **Carmel.** A beach scene lettered "CARMEL" (P1030154) is a different painting from the
   mission *Carmel*. Which one was in the 1994 spring and fall shows?
 
+#### From the family's photos of January 2014
+
+- [ ] **The Art Competition Handbook cover.** What is the painting on the jacket of John M.
+  Angelini's *The North Light Art Competition Handbook* called, where is the original, and what
+  year did the book come out (about 1986)?
+- [ ] **Day on the Pier** (serial 87-2185, 14 x 21, 1987). Only its labels were photographed. Is
+  there a photograph of the painting? Do other paintings' backs carry serial numbers, and could
+  they date the works?
+- [ ] **Paintings named in the 1983 and 1995 articles, with no picture on the site:** *Willie
+  Nobles* (pastel portrait, 1967), *A Happy Man* (his father fishing), *Western Rainbow*, *Evening
+  Pink*, *The Gourmets*, *Ballet*, and the water-glass study for a workshop. Is *Pastorale* the
+  *Pastoral* on the site?
+- [ ] **The Southwest Art feature,** "LaVere Hutchings Paints the Mother Lode," January 1983: does
+  the family have a copy?
+
 ## Settled
 
 - Death year is 1999 (June 17), not 1998 as AskART, Invaluable and 1stDibs say; age 80, not 81.
