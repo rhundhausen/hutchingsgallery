@@ -10,3 +10,7 @@ desktop.ini
 # Python bytecode caches
 __pycache__/
 *.pyc
+
+# Local Worker secrets for wrangler dev
+.dev.vars*
+.wrangler/

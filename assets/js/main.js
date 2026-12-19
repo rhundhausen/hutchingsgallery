@@ -147,3 +147,39 @@ if (groups.length) {
     x0 = null;
   });
 }
+
+/* ---- contact form: send in place, without leaving the page ------------- */
+const cform = $('[data-contact]');
+if (cform) {
+  cform.elements.t.value = Date.now();
+  const err = $('[data-cf-error]');
+  if (new URLSearchParams(location.search).has('error')) err.hidden = false;
+  // Until the form is switched on (contactFormLive in hugo.toml), Send only explains that.
+  if (cform.hasAttribute('data-cf-off')) {
+    $('button[type=submit]', cform).addEventListener('click', (e) => {
+      e.preventDefault();
+      $('[data-cf-dialog]').showModal();
+    });
+  }
+  cform.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('button[type=submit]', cform);
+    btn.disabled = true;
+    err.hidden = true;
+    try {
+      const res = await fetch(cform.action, { method: 'POST', body: new FormData(cform), headers: { Accept: 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
+      cform.hidden = true;
+      const sent = $('[data-cf-sent]');
+      sent.hidden = false;
+      sent.focus();
+    } catch (x) {
+      err.textContent = x.message && x.message !== 'failed' && !x.message.startsWith('Failed')
+        ? x.message : 'Sorry, the message could not be sent. Please try again later.';
+      err.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}

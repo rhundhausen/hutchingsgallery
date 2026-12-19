@@ -1,0 +1,26 @@
+{{- /* Contact form. Posts to the Worker at /api/contact (worker/index.js), which sends it on
+       through Resend. The family's address is a server-side secret and never appears here. */ -}}
+<form class="contact-form" method="post" action="/api/contact" data-contact{{ if not site.Params.contactFormLive }} data-cf-off{{ end }}>
+  <p class="cf-error" role="alert" data-cf-error hidden>Sorry, the message could not be sent. Please check the form and try again.</p>
+  <div class="cf-row">
+    <label>Your name<input name="name" type="text" autocomplete="name" maxlength="120" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+  </div>
+  <label><span>Subject <span class="cf-opt">(optional)</span></span><input name="subject" type="text" maxlength="160"></label>
+  <label>Message<textarea name="message" rows="8" maxlength="5000" required></textarea></label>
+  {{- /* For bots: people never see this field. */}}
+  <label class="cf-trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+  <input type="hidden" name="t" value="">
+  <p class="cf-actions"><button class="btn" type="submit">Send to the family</button></p>
+</form>
+<div class="cf-sent" data-cf-sent hidden tabindex="-1">
+  <p class="eyebrow">Message sent</p>
+  <p>Thank you. Your message is on its way to the family. If you asked a question, we will write back to the address you gave.</p>
+</div>
+{{- if not site.Params.contactFormLive }}
+<dialog class="cf-dialog" data-cf-dialog>
+  <p class="eyebrow">Coming soon</p>
+  <p>Sorry, the contact form isn't working yet. Please check back soon; your message has not been sent.</p>
+  <form method="dialog"><button class="btn">OK</button></form>
+</dialog>
+{{- end }}

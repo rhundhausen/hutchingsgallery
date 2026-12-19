@@ -9,9 +9,9 @@ ignoreFiles = ["^research/"]
   description = "The watercolors of LaVere Hutchings (1918-1999): Idaho sign maker, Jamestown painter, teacher and author of Make Your Watercolors Sing."
   artist = "LaVere Hutchings"
   lifespan = "1918 - 1999"
-  # Where people can send stories, photos of paintings they own, and corrections.
-  # Leave empty to hide the contact links.
-  contactEmail = ""
+  # Set to true once the Worker's Resend secrets are in place (see README, "Contact form").
+  # While false, the form shows a "not working yet" notice instead of sending.
+  contactFormLive = false
 
 [taxonomies]
   subject = "subjects"
@@ -37,6 +37,10 @@ ignoreFiles = ["^research/"]
     name = "Scrapbook"
     pageRef = "/scrapbook"
     weight = 50
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 60
 
 [imaging]
   quality = 82

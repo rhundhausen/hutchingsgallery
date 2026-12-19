@@ -82,6 +82,24 @@ Python 3 with Pillow, PyMuPDF, PyYAML, NumPy and OpenCV
   (`research/photos-2014/`, cut out with the crop boxes in `CROPS_2014`). If a scan is no longer
   there, the entry keeps the images already built and only its text is refreshed.
 
+## Contact form
+
+The Contact page posts to `/api/contact`, handled by the Cloudflare Worker in `worker/index.js`
+(every other request is served straight from `public/`). The Worker checks the form, drops
+obvious bots (a hidden field and a too-fast submit) and sends the message through Resend, with
+the visitor's address as Reply-To. The family's address is never in the repo or the page; it
+is a Worker secret. Set these once in the Cloudflare dashboard, or with Wrangler:
+
+- `npx wrangler secret put RESEND_API_KEY`: the Resend API key.
+- `npx wrangler secret put CONTACT_TO`: the address messages go to.
+- `CONTACT_FROM` in `wrangler.jsonc`: the sender, which must be on a domain verified in Resend.
+
+Until then, `contactFormLive = false` in `hugo.toml` keeps the form switched off: pressing Send
+shows a "not working yet" notice and nothing is posted. Set it to `true` once the secrets are in.
+
+To try it locally, put both secrets in a `.dev.vars` file (gitignored), run `hugo`, then
+`npx wrangler dev`.
+
 ## Before publishing
 
 - 4 of the 239 gallery images come from Getty Images, Bridgeman and similar sites and carry watermarks. They are
