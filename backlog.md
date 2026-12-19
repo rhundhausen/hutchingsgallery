@@ -2,12 +2,39 @@
 
 Work still to do on the site, and the questions still waiting for an answer from the family.
 When a to-do is done, delete it. When a question is settled, move it to "Settled" with the answer,
-or delete it. The research notes behind most of the questions are in
-`research/LaVere Hutchings A biography.md` (section "Conflicts in the record and open questions"),
-which is kept outside the repo.
+or delete it. The research notes behind many of the questions are in `notes.md`; the family's
+biography draft (section "Conflicts in the record and open questions") is kept outside the repo.
 
 ## To do
 
+- [ ] **Email for the contact form.** The Contact page is live but switched off: Send shows a "not
+  working yet" notice. To turn it on (details in the README, "Contact form"):
+  1. In Resend, verify the domain `hutchingsgallery.com` (the sender is
+     `contact@hutchingsgallery.com`, set as `CONTACT_FROM` in `wrangler.jsonc`).
+  2. In Cloudflare (Worker > Settings > Variables and Secrets, or `npx wrangler secret put`), add
+     the secrets `RESEND_API_KEY` and `CONTACT_TO` (the family's address; never commit it).
+  3. Set `contactFormLive = true` in `hugo.toml`, deploy, and send a test message.
+  4. If spam gets through the honeypot and timing checks, add Cloudflare Turnstile.
+- [ ] **Scrapbook transcriptions.** Decide: fold them away behind a "Read the transcription" toggle
+  (open by default on the three letters that have no images), or drop them and keep the zoomable
+  scans only. Either way, `research/transcripts/` is the only copy of the texts and
+  `tools/build_scrapbook.py` reads them; give them a home before deleting `research/` (check them
+  for addresses and other private details before committing them to this public repo).
+- [ ] **Awards entry text.** The "Awards, certificates and ephemera" transcription still describes
+  14 items, including the "Est. 1968" paste-up and other partial scans that are no longer pictured.
+  Trim it to match the 12 scans left (in the transcript, then rebuild).
+- [ ] **Web address.** The site is live at https://hutchingsgallery.com/, but `baseURL` in
+  `hugo.toml` is still `https://hutchingsgallery.example/`, so share-preview images and any
+  absolute links point at the placeholder. Set it.
+- [ ] **The books' pages.** No scans of the three books are on file. With photos or scans of the
+  pages: match the lesson boards to the Foster book pages, and add contents and a few sample
+  spreads and quotations to the Books page (short excerpts until the rights are clear, see
+  "Book rights").
+- [ ] **School certificate on the Studio page.** The cut-off certificate was removed. The complete
+  Hutchings Watercolor School certificate is scan 3 of the awards entry; put it back on the Studio
+  page if wanted.
+- [ ] **Scrapbook cards on phones.** The tilted clipping cards come within a few pixels of the
+  right edge at phone width. Pull them in if it looks cramped.
 - [ ] **Letter images.** The 1974 Watercolor West letter, the 1977 NWS welcome letter and the 1989
   NWS *Santa Cruz* letter are transcription only, because their letterheads carry home addresses.
   With the family's photos P1030219, P1030221 and P1030223 (archived with the 2011 box), add
@@ -15,16 +42,16 @@ which is kept outside the repo.
 - [ ] **Business card address.** The "Awards, certificates and ephemera" scrapbook entry quotes his
   1970s business card, with the Whittier home address and phone number. Remove it, to match the
   1974 letter?
-- [ ] **Mobile check.** The new Toronto, Oil Years and Lesson Boards rooms, the lesson board pages
-  and the His Life intro have only been checked at desktop width. Check them on a phone.
+- [ ] **Mobile check.** The home slideshow and the page margins were fixed for phones in December
+  2026. The Toronto, Oil Years and Lesson Boards rooms and the lesson board pages still need a look
+  on a phone.
 - [ ] **Better photographs.** When retakes of the blurred or glare-hit 2011 photos arrive (see
   "Pictures wanted"), add their corners to `tools/box2011_corners.json` and rerun
   `tools/import_box2011.py` for those works.
 - [ ] **Real titles.** When the family identifies a work with a descriptive title, change its
   title in `tools/box2011_catalog.py` (or the page) and drop `untitled`.
-- [ ] **Before going public.** Settle the scrapbook copyright question, replace the watermarked
-  placeholders, and set `baseURL` and `params.contactEmail` in `hugo.toml` (see "Decisions for
-  the family").
+- [ ] **Copyright and placeholders.** Settle the scrapbook copyright question and replace the
+  watermarked placeholders (see "Decisions for the family").
 
 ## Questions
 
@@ -44,9 +71,9 @@ which is kept outside the repo.
   and what is it called?
 - [ ] **Scrapbook copyright.** The scrapbook reproduces full newspaper and magazine articles.
   Ask the publishers, or trim to excerpts, before the site goes public?
-- [ ] **Contact button.** `params.contactEmail` in `hugo.toml` is empty, so the site has no
-  contact link. Which address, if any, should visitors use?
-- [ ] **Web address.** `baseURL` in `hugo.toml` is still a placeholder. What domain will it use?
+- [ ] **Book rights.** Who holds the rights to the three books today: Walter Foster (now part of
+  Quarto) for the two "It's Fun to Paint" books, and North Light or the estate for *Make Your
+  Watercolors Sing*? That decides how much of them the site can show.
 - [ ] **Old site private photos.** The old websites' `Hutchings Gallery 7/private/` folder (now
   archived outside the repo) holds
   photos from September 2005 of a Dan Muller painting and a locomotive painting. They are not
@@ -60,6 +87,9 @@ which is kept outside the repo.
   *Marina Reflections*, *Newport Marina*.
 - [ ] **California Poppies** is known only from a black-and-white reproduction.
 - [ ] **Signs.** Photographs of his Idaho Falls signs, beyond the Inland Empire Insurance sign.
+  Are any of the neon signs on the 1950s "Howdy from Idaho Falls" postcard (Life page) his work?
+- [ ] **The three books.** Photos or scans of the pages of *It's Fun to Paint Old Shacks & Barns*,
+  *It's Fun to Paint Roads & Rivers in Watercolor* and *Make Your Watercolors Sing*.
 - [ ] **The family's 2011 material.** The 2011 estate notes mention six boxes of his things, slides
   and transparencies, sketches, a stock of signed and unsigned posters, new (unseen) artwork, and a
   Flickr album of a "missing box". Where are they now? They are the likeliest source for the
@@ -276,5 +306,7 @@ which is kept outside the repo.
 - The six award certificate scans that were left over (the hand-drawn Hutchings Art Award, the
   "Est. 1968" paste-up in two halves, the seal proof and the blue-ribbon and gold-seal blanks) are
   now in the scrapbook's "Awards, certificates and ephemera" entry.
+- The site's address is https://hutchingsgallery.com/ (Cloudflare Workers).
+- Visitors reach the family through the Contact page form, not a published email address.
 - Personal details from the old websites (visitor log, domain registration, crate locations in
   the inventory) are not published.
