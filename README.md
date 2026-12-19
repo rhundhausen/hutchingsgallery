@@ -75,8 +75,8 @@ Python 3 with Pillow, PyMuPDF, PyYAML, NumPy and OpenCV
   hand-measured corners in `tools/box2011_corners.json`, colour-corrects it from the white paper or
   board around it, and saves `board.jpg` beside `painting.jpg` when the whole lesson board is in
   frame. Titles, rooms and dates are in `tools/box2011_catalog.py`, which also lists what was left
-  out and why (the nudes, a duplicate, pieces that are probably not his). The per-batch notes the
-  corners came from are in `research/notes/box2011/`.
+  out and why (the nudes, a duplicate, pieces that are probably not his). Research notes on the
+  family's papers and his art library are in `notes.md`.
 - `python tools/build_scrapbook.py` rebuilds the scrapbook pages from `research/transcripts/`, the
   scans, the 2011 box photos and the family's January 2014 photos of the framed scrapbook boards
   (`research/photos-2014/`, cut out with the crop boxes in `CROPS_2014`). If a scan is no longer

@@ -46,13 +46,15 @@ During World War II LaVere served in the Army in the Philippines, leaving Anne a
 
 Home again, he found jobs scarce. After a few months as an auto mechanic he decided he needed to work in the arts, and took a job in outdoor advertising: storefronts, lettered signs and billboards. In 1947 he opened his own business, and for the next two decades he designed and built signs in plastic and neon in Idaho Falls. It began as Hutchings Sign Company, became Hutch's Sign Shop and finally **Hutch Neon Sign Company**. He lettered trucks, laid gold leaf on bank windows, and in time put up highway and neon signs all over southeastern Idaho.
 
+{{< figure src="images/idaho-falls-1950s.jpg" width="1100" caption="Downtown Idaho Falls at night in the 1950s, from a postcard of the day: the neon-lit main street of his sign years" >}}
+
 {{< neon >}}
 Sign work asks for strong shapes, lettering you can read at a glance, and colour that carries across a street. Look at how firmly his paintings are designed and you can see the sign man in them. The family is still looking for photographs of his Idaho Falls signs; this one, for Inland Empire Insurance, survives in the family's papers.
 
 {{< figure src="images/neon-inland-empire.jpg" width="1100" caption="An Inland Empire Insurance sign, lit at night" >}}
 {{< /neon >}}
 
-LaVere and Anne raised five children in Idaho Falls: **Richard, Robert, Jeanne, Dorothy and Marianne**. He was a leader in the Teton Peaks Council of the Boy Scouts, a Toastmaster, a past president of the Kiwanis Club and a Lions Club member. His hometown paper remembered him as "a public servant interested in promoting good things from all sides." The family were members of The Church of Jesus Christ of Latter-day Saints.
+LaVere and Anne raised five children in Idaho Falls: Richard, Robert, Jeanne, Dorothy and Marianne. He was a leader in the Teton Peaks Council of the Boy Scouts, a Toastmaster, a past president of the Kiwanis Club and a Lions Club member. His hometown paper remembered him as "a public servant interested in promoting good things from all sides." The family were members of The Church of Jesus Christ of Latter-day Saints.
 
 He never stopped painting. He made himself a little studio in the basement and painted almost daily, after a day of running the business and, as his children put it, "the wrangling involved with five small children." From the mid-1950s to the late 1960s he worked almost entirely in oils, and the strain showed: many of those paintings have two roads ahead, with the viewer standing at the fork. Every year the family presented the **Hutchings Art Award** to the most promising young artist at Idaho Falls High School, on a certificate LaVere drew and lettered himself, "in behalf of LaVere & Anne, Marianne, Jeanne, Richard, Dorothy, Robert."
 
