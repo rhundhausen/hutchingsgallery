@@ -166,7 +166,7 @@ ROWS += [
      "image_note": "Straightened from a photograph of the sheet held up by hand, so a little is cropped at the edges",
      "body": "Lettered \"CARMEL\" under the signature. Not the same painting as the [*Carmel*](/works/carmel/) of the mission."}),
     (157, "frame-house-with-hollyhocks", "Frame House with Hollyhocks", BAR, None, True, {"photo_date": APR}),
-    (160, "portrait-of-a-woman-in-pearls", "Portrait of a Woman in Pearls", FIG, None, True,
+    (160, "anne", "Anne", FIG, None, False,
      {"photo_date": MAY, "medium": "Pastel", "image_note": "From a photograph through a plastic sleeve"}),
     (161, "man-with-a-cigar", "Man with a Cigar", FIG, None, True, {"photo_date": MAY}),
     # better images of works already on the site

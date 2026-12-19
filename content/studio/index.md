@@ -92,12 +92,6 @@ Students came to Jamestown for a week at a time, Monday to Friday. At the end, e
 
 "When they come to my school, they learn," he told the *Modesto Bee* in 1979. "I don't teach social graces. I'm not a stand-up comedian."
 
-<div class="side-figs">
-
-{{< figure page="/scrapbook/awards-certificates-and-ephemera" src="scan-05.jpg" width="900" caption="The school's certificate" >}}
-
-{{< figure page="/scrapbook/awards-certificates-and-ephemera" src="scan-04.jpg" width="900" caption="The Watercolor Award, signed by LaVere and Anne, 1980" >}}
-
-</div>
+{{< figure page="/scrapbook/awards-certificates-and-ephemera" src="scan-02.jpg" width="900" style="max-width:28rem;margin-inline:auto" caption="The Watercolor Award, signed by LaVere and Anne, 1980" >}}
 
 If you were one of his students, the family would love to hear from you.
