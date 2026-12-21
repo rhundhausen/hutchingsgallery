@@ -77,7 +77,7 @@ It was actually 10 years after LaVere Hutchings studied art in college that he g
 
 ### Inscription on the family's second copy
 
-A second copy of the first spread, photographed by the family in May 2011 (P1030245), carries a note in blue-violet pen beside the byline:
+A second copy of the first spread, photographed by the family in May 2011, carries a note in blue-violet pen beside the byline:
 
 > Another nice piece!
 > Mary Magnus[?]

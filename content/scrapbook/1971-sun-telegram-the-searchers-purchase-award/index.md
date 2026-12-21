@@ -11,7 +11,7 @@ scan_notes: "The board holds a colour photo of the painting above the newspaper 
 
 > 1971 ---- "THE SEARCHERS" - watercolor (FULL SHEET, circled)
 
-The photo shows gulls in flight and perched over a jumble of beached boats, with masts behind. Signed lower right "LaVere Hutchings '71".
+The photo shows gulls in flight and perched over a jumble of beached boats, with masts behind. Signed lower right "LaVere Hutchings ’71".
 
 ### Cutting
 

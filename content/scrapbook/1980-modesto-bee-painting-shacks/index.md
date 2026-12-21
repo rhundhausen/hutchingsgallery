@@ -46,7 +46,6 @@ One area that gives him trouble, he concedes, is finding titles for his myriad p
 - Publication: The Modesto Bee, arts section (same page as above)
 - Date: SUNDAY, OCTOBER 19, 1980
 - Byline: none
-- Source scans: Arts News Article left side.png
 - Notes: Complete short item below the Hutchings photo, three columns, good condition. "photogrpahy" is a misprint in the original.
 
 ### Text

@@ -11,4 +11,4 @@ catalog_id: FB-0005
 weight: 60
 ---
 
-Signature, as read from the photograph: lower right, in dark paint over a dark wash, hard to read: 'Hutchings' with ''68' above and to the right.
+Signature, as read from the photograph: lower right, in dark paint over a dark wash, hard to read: 'Hutchings' with '’68' above and to the right.

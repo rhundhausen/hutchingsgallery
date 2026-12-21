@@ -1,6 +1,6 @@
 ---
 title: Silver Woodland Stream
-medium: Transparent watercolor
+medium: "Oil on board, with white lines scratched into the paint"
 subjects:
 - The Oil Years
 description: Woodland stream in pale silvery light, bare and leafy trees with foliage outlined in scrolling white lines, a bright sunlit bank at centre and shrubs in the foreground.

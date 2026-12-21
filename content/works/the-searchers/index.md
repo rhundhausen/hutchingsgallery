@@ -16,4 +16,4 @@ photo: P1030146
 photo_date: April 2011
 ---
 
-Signed "LaVere Hutchings '71". In October 1971 it won the Elliott Precision Block Company purchase award at the San Bernardino Art Association's Inland Exhibition VII, at the National Orange Show Fine Arts Gallery. See the [newspaper cutting](/scrapbook/1971-sun-telegram-the-searchers-purchase-award/) in the scrapbook.
+Signed "LaVere Hutchings ’71". In October 1971 it won the Elliott Precision Block Company purchase award at the San Bernardino Art Association's Inland Exhibition VII, at the National Orange Show Fine Arts Gallery. See the [newspaper cutting](/scrapbook/1971-sun-telegram-the-searchers-purchase-award/) in the scrapbook.

@@ -11,4 +11,4 @@ catalog_id: FB-0002
 weight: 60
 ---
 
-Signature, as read from the photograph: lower centre, brush in blue-black paint: 'Hutchings '68' with 'July' beneath.
+Signature, as read from the photograph: lower centre, brush in blue-black paint: 'Hutchings ’68' with 'July' beneath.

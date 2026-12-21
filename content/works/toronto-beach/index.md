@@ -12,4 +12,4 @@ catalog_id: FB-0003
 weight: 60
 ---
 
-Signature, as read from the photograph: lower right, brush in dark paint: 'L Hutchings - Toronto' with '68' beneath (the L is a flourish joined to the H).
+Signature, as read from the photograph: lower right, brush in dark paint: 'L Hutchings - Toronto' with ’68' beneath (the L is a flourish joined to the H).

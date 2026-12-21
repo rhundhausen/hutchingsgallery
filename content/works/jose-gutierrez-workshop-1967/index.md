@@ -11,4 +11,4 @@ catalog_id: FB-0019
 weight: 60
 ---
 
-Signature, as read from the photograph: lower right, brush in dark paint: 'Hutchings '67'.
+Signature, as read from the photograph: lower right, brush in dark paint: 'Hutchings ’67'.

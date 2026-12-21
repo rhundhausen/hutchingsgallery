@@ -5,7 +5,7 @@ clip_kind: "Newspaper"
 publication: "The Union Democrat, Sonora (page 7, \"Art\" section; issue includes the Weekend arts and leisure guide)"
 issue: "Friday, April 27, 1990 (printed in page header: \"The Union Democrat, Sonora, Friday, April 27, 1990 - 7\")"
 byline: "By KATHE WATERBURY"
-scan_notes: "Clipping in good condition, text fully legible. The page 7 part ends mid-word with \"SEE PAGE 11\"; the page 11 continuation, headlined \"Spring Hutchings show on tap\", is the separate scan \"Small article #1.png\" and is transcribed below. The left edge of both photo captions on page 7 is cut off by the scan edge (first letters missing). Extra sections below transcribe the Weekend cover and the Weekend table of contents from the same day, where this article is listed as \"ARTFUL LIFE\"."
+scan_notes: "Clipping in good condition, text fully legible. The page 7 part ends mid-word with \"SEE PAGE 11\"; the page 11 continuation, headlined \"Spring Hutchings show on tap\", is a separate clipping and is transcribed below. The left edge of both photo captions on page 7 is cut off by the scan edge (first letters missing). Extra sections below transcribe the Weekend cover and the Weekend table of contents from the same day, where this article is listed as \"ARTFUL LIFE\"."
 ---
 Considering that he is a magnificently successful artist, whose glowing watercolors command large prices, LaVere Hutchings is a simple man.
 
@@ -79,7 +79,7 @@ SEE PAGE 11
 
 ### Spring Hutchings show on tap (continuation, page 11)
 
-Source scan: research/scans/Small article #1.png. Page 11 jump, section flag "Art", headline "Spring Hutchings show on tap", text headed "CONTINUED". Identified as this article's continuation because it begins "er's music", completing "tapes of his broth-" above. No date or page number is printed on the clipping itself. The last two paragraphs are set in bold.
+A separate clipping: the page 11 jump, section flag "Art", headline "Spring Hutchings show on tap", text headed "CONTINUED". Identified as this article's continuation because it begins "er's music", completing "tapes of his broth-" above. No date or page number is printed on the clipping itself. The last two paragraphs are set in bold.
 
 CONTINUED
 

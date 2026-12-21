@@ -52,7 +52,7 @@ After graduating from Idaho State College, LaVere Hutchings served during World 
 
 ### Inscription on the family's second copy
 
-A second copy of pages 10 and 11, photographed by the family in May 2011 (P1030233), is signed in black felt pen across the top of page 11, above the title:
+A second copy of pages 10 and 11, photographed by the family in May 2011, is signed in black felt pen across the top of page 11, above the title:
 
 > To LaVere - Best Wishes! Herb Rogoff
 > Editor "PT"

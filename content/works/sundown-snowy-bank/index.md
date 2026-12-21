@@ -10,6 +10,6 @@ catalog_id: FB-0034
 weight: 60
 ---
 
-Lettered "SUNDOWN" in the snow with what may be the date '80. Not the same painting as the [*Sundown*](/works/sundown/) from Palette Talk.
+Lettered "SUNDOWN" in the snow with what may be the date ’80. Not the same painting as the [*Sundown*](/works/sundown/) from Palette Talk.
 
 Signature, as read from the photograph: lower left, ink: LaVere Hutchings, probably followed by N.W.S. (end of line faint), preceded by a circled c and a date.

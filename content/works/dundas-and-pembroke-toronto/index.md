@@ -11,4 +11,4 @@ catalog_id: FB-0010
 weight: 10
 ---
 
-Signature, as read from the photograph: lower centre, brush in dark paint: 'Hutchings '68'.
+Signature, as read from the photograph: lower centre, brush in dark paint: 'Hutchings ’68'.

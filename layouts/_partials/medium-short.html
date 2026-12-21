@@ -1,0 +1,9 @@
+{{- /* Short medium label for plate captions, from the work's own medium:
+       "Transparent watercolor on a lesson board" -> "Watercolor",
+       "Graphite and wash on paper" -> "Graphite and wash",
+       "Palette knife painting, probably acrylic" -> "Palette knife painting". */ -}}
+{{- $m := .Params.medium | default "Watercolor" -}}
+{{- $s := replaceRE `(,|;| on | with ).*$` "" $m | strings.TrimSpace -}}
+{{- if findRE `(?i)^(transparent )?watercolou?r$` $s }}{{ $s = "Watercolor" }}{{ end -}}
+{{- $s = printf "%s%s" (substr $s 0 1 | upper) (substr $s 1) -}}
+{{- return $s -}}

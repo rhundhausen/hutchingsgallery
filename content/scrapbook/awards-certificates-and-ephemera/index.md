@@ -9,7 +9,7 @@ scan_notes: "These items are not articles. Their printed and handwritten text is
 ---
 ### 1. Annual Hutchings Art Award (Idaho Falls High School)
 
-**Source scans:** `Art Award Left Side.png` + `Art Award Right Side.png` (hand-drawn ink artwork, the left half scanned upside down), `Watercolors Black Award.png` (hand-drawn version, sideways), `Watercolors Black award #3.png` (printed version, sideways)
+**Originals:** the hand-drawn ink artwork, a second hand-drawn version and a printed version.
 
 > ____ Annual
 > HUTCHINGS ART AWARD
@@ -21,7 +21,7 @@ scan_notes: "These items are not articles. Their printed and handwritten text is
 
 ### 2. Hutchings certificate, "Est. 1968" (artwork paste-up)
 
-**Source scans:** `Hutchings certificate left side.png` (upside down) + `Hutchings certificate right side.png`
+**Original:** a paste-up of the artwork, scanned in two halves.
 
 Hand-lettered artwork with paste-up corrections. "HUTCHINGS" is lettered at the top. Below it a line has been whited out, and a pasted-over label underneath it faintly shows "JAMESTOWN CALIF."
 
@@ -34,7 +34,7 @@ The paper is marked "57%" in pencil at the bottom right (a reduction note for th
 
 ### 3. Hutchings Watercolor School certificate, "Est. 1979" (printed)
 
-**Source scan:** `Watercolors award.png` (sideways, red and brown ink, blank)
+**Original:** printed in red and brown ink, blank.
 
 > HUTCHINGS
 > WATERCOLOR SCHOOL
@@ -45,7 +45,7 @@ The paper is marked "57%" in pencil at the bottom right (a reduction note for th
 
 ### 4. LaVere Hutchings Watercolor Award (hand-drawn, filled in)
 
-**Source scan:** `Watercolors award #2.png` (sideways, blue and turquoise ink, gold foil seal and blue ribbon)
+**Original:** printed in blue and turquoise ink, with a gold foil seal and a blue ribbon.
 
 > "LaVere Hutchings" (signature)
 > WATERCOLOR AWARD
@@ -59,14 +59,14 @@ The gold seal reads: "LAVERE HUTCHINGS • WATERCOLOR ARTIST • N.W.S. • W.W.
 
 ### 5. LaVere Hutchings Watercolor Award (other versions)
 
-- `Watercolors Blue Award.png`: printed in blue, blank. Text: "LaVere Hutchings" (signature) WATERCOLOR AWARD, "Presented to", "FOR YOUR CONTRIBUTION TO THE WONDERFUL WORLD OF WATERCOLOR......"
-- `Watercolors award sketch.png`: pencil layout of the same design, with the same wording.
-- `Watercolors Black award #2.png`: black-and-white proof with a seal, upside down on the page. Pencil note in the margin: "Follow 'movement' of Border to [illegible] / See John[?]".
-- `Watercolor award.pdf` and `Watercolors Award.pdf`: further versions of the same certificate (the blue-ribbon and gold-seal designs), with the wording "LaVere Hutchings WATERCOLOR AWARD ... FOR YOUR CONTRIBUTION TO THE WONDERFUL WORLD OF WATERCOLOR......" Neither is filled in.
+- A copy printed in blue, blank. Text: "LaVere Hutchings" (signature) WATERCOLOR AWARD, "Presented to", "FOR YOUR CONTRIBUTION TO THE WONDERFUL WORLD OF WATERCOLOR......"
+- A pencil layout of the same design, with the same wording.
+- A black-and-white proof with a seal. Pencil note in the margin: "Follow 'movement' of Border to [illegible] / See John[?]".
+- Two further versions of the same certificate (the blue-ribbon and gold-seal designs), with the wording "LaVere Hutchings WATERCOLOR AWARD ... FOR YOUR CONTRIBUTION TO THE WONDERFUL WORLD OF WATERCOLOR......" Neither is filled in.
 
 ### 6. Sonora Community Hospital award, 1993
 
-**Source scan:** `Hutchings Award.png`
+**Original:** the award itself.
 
 > Award
 > To
@@ -87,7 +87,7 @@ The gold seal reads: "LAVERE HUTCHINGS • WATERCOLOR ARTIST • N.W.S. • W.W.
 
 ### 7. Gallery letterhead with logo instructions (11/19/79)
 
-**Source scan:** `Gallery and Watercoloring school form.png` (upside down)
+**Original:** a typed form.
 
 Printed letterhead (with a drawing of the gallery building and a tree):
 
@@ -120,7 +120,7 @@ Handwritten in pen and pencil:
 
 ### 8. Watercolor Workshops registration form
 
-**Source scan:** `Watercolor Workshop form.pdf` (light blue paper, sideways)
+**Original:** printed on light blue paper.
 
 > "LaVere Hutchings" (signature) N W S
 > WATERCOLOR WORKSHOPS
@@ -137,7 +137,7 @@ Handwritten in pen and pencil:
 
 ### 9. Business card (Whittier)
 
-**Source scan:** `Watercolors business card.png` (sideways)
+**Original:** a printed business card.
 
 > WATERCOLORS
 > "LaVere Hutchings" (signature, with two flying gulls)
@@ -145,7 +145,7 @@ Handwritten in pen and pencil:
 
 ### 10. Boat sketch used by John Pike (July 1970)
 
-**Source scan:** `Sketching of boats.png` (sideways). Charcoal or graphite sketch of moored cabin cruisers reflected in water, squared up with a grid.
+Charcoal or graphite sketch of moored cabin cruisers reflected in water, squared up with a grid.
 
 Pencil inscription along the bottom:
 
@@ -153,7 +153,7 @@ Pencil inscription along the bottom:
 
 ### 11. Color wheel (his palette)
 
-**Source scan:** `Color Art piece.png`. A wheel of 14 painted paint tubes, each showing a full-strength swatch graded to a pale wash. Hand-lettered pigment names, going clockwise from the left:
+A wheel of 14 painted paint tubes, each showing a full-strength swatch graded to a pale wash. Hand-lettered pigment names, going clockwise from the left:
 
 Scarlet Lake, Burnt Sienna, New Gamboge Yell., Yellow Ochre, Burnt Umber, Winsor Green, Manganese Blue, Winsor Blue, Fr. Ultramarine Bl., Permanent Rose, Cobalt Violet, Alizarin Crimson, Winsor Red, Cadmium Red.
 
@@ -161,18 +161,18 @@ Signed: "© LaVere Hutchings NWS"
 
 ### 12. Texture samples
 
-**Source scan:** `Texture Art piece.png`. A board of watercolor texture samples, numbered in pencil "55-1", "55-2", "55-3", "55-4", "55-5[?]", "55-6[?]" and "55-7[?]". One sample has "123 #" scratched or written into the blue paint. Headed:
+A board of watercolor texture samples, numbered in pencil "55-1", "55-2", "55-3", "55-4", "55-5[?]", "55-6[?]" and "55-7[?]". One sample has "123 #" scratched or written into the blue paint. Headed:
 
 > TEXTURE
 > © LaVere Hutchings NWS
 
 ### 13. Early watercolor of old buildings
 
-**Source scan:** `Brown Building Art piece.png` (sideways). A loose ink-and-watercolor street scene: a tin-roofed shack, a steep-roofed shed, a two-storey brick building, a power pole and a broken wagon wheel. Signed at the lower right "L Hutchings" (an early form of his signature). No title.
+A loose ink-and-watercolor street scene: a tin-roofed shack, a steep-roofed shed, a two-storey brick building, a power pole and a broken wagon wheel. Signed at the lower right "L Hutchings" (an early form of his signature). No title.
 
 ### 14. Photograph of an Inland Empire Insurance sign
 
-**Source scan:** `Inland Empire.png`. A black-and-white photo of a large illuminated billboard showing a bighorn ram on a mountain. Sign text:
+A black-and-white photo of a large illuminated billboard showing a bighorn ram on a mountain. Sign text:
 
 > Be Sure You Insure in a
 > HOME OWNED COMPANY

@@ -29,7 +29,7 @@ He studied commercial and fine art in college in Nevada and Utah, then took a jo
 
 He opened his own advertising agency in Idaho Falls in 1947 and was able to devote more time to his original art as the business grew.
 
-"In the middle of the '60s I decided I didn't want to do advertising anymore and went back to art school," he said.
+"In the middle of the ’60s I decided I didn't want to do advertising anymore and went back to art school," he said.
 
 He studied with the Art Students' League in New York and at Chuinard Art Institute in Los Angeles, then returned to Idaho as a full-time artist.
 

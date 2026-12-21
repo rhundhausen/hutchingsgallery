@@ -60,18 +60,18 @@ ROWS = [
      {"image_note": "From an out-of-focus photograph; a sharper one is wanted"}),
     (275, "whispering", "Whispering", RIV, 1987, False, {}),
     (276, "sundown-snowy-bank", "Sundown", RIV, None, False,
-     {"body": "Lettered \"SUNDOWN\" in the snow with what may be the date '80. Not the same painting as the [*Sundown*](/works/sundown/) from Palette Talk."}),
+     {"body": "Lettered \"SUNDOWN\" in the snow with what may be the date ’80. Not the same painting as the [*Sundown*](/works/sundown/) from Palette Talk."}),
     (277, "the-island", "The Island", RIV, 1981, False, {}),
     (278, "pure-joy", "Pure Joy", BAR, None, False, {}),
-    # early oils
-    (347, "woman-on-the-beach", "Woman on the Beach", OIL, 1962, T, {}),
-    (349, "wooded-river", "Wooded River", OIL, None, T, {}),
-    (351, "blonde-in-shadow", "Blonde in Shadow", OIL, None, T, {}),
-    (353, "red-barns-in-a-dry-valley", "Red Barns in a Dry Valley", OIL, 1961, T, {}),
-    (354, "girl-in-a-mauve-blouse", "Girl in a Mauve Blouse", OIL, None, T, {}),
-    (355, "silver-woodland-stream", "Silver Woodland Stream", OIL, None, T, {}),
-    (356, "anemones-and-grapes", "Anemones and Grapes", OIL, 1971, T, {}),
-    (357, "the-stagecoach", "The Stagecoach", OIL, 1958, T, {"weight": 10}),
+    # early oils (media read from the 2011 photographs; no family record)
+    (347, "woman-on-the-beach", "Woman on the Beach", OIL, 1962, T, {"medium": "Oil on canvas board"}),
+    (349, "wooded-river", "Wooded River", OIL, None, T, {"medium": "Oil on canvas board"}),
+    (351, "blonde-in-shadow", "Blonde in Shadow", OIL, None, T, {"medium": "Oil on canvas board"}),
+    (353, "red-barns-in-a-dry-valley", "Red Barns in a Dry Valley", OIL, 1961, T, {"medium": "Oil on canvas board"}),
+    (354, "girl-in-a-mauve-blouse", "Girl in a Mauve Blouse", OIL, None, T, {"medium": "Oil on canvas board"}),
+    (355, "silver-woodland-stream", "Silver Woodland Stream", OIL, None, T, {"medium": "Oil on board, with white lines scratched into the paint"}),
+    (356, "anemones-and-grapes", "Anemones and Grapes", OIL, 1971, T, {"medium": "Oil on canvas board"}),
+    (357, "the-stagecoach", "The Stagecoach", OIL, 1958, T, {"medium": "Oil on canvas board, palette knife", "weight": 10}),
 ]
 
 BOARDS = {

@@ -20,7 +20,7 @@
         {{- range $i, $p := first 8 $featured }}
         {{- with $p.Resources.GetMatch "painting.*" }}
         {{- $img := .Process "fit 1400x1100 webp q82" }}
-        <a class="hero-slide{{ if eq $i 0 }} is-on{{ end }}" href="{{ $p.RelPermalink }}" data-plate="{{ $p.Title }}|{{ $p.Params.size | default "" }}">
+        <a class="hero-slide{{ if eq $i 0 }} is-on{{ end }}" href="{{ $p.RelPermalink }}" data-plate="{{ $p.Title }}|{{ $p.Params.size | default "" }}|{{ partial "medium-short.html" $p }}">
           <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.Title }}" {{ if gt $i 0 }}loading="lazy"{{ else }}fetchpriority="high"{{ end }}>
         </a>
         {{- end }}
@@ -29,7 +29,7 @@
       <p class="plate hero-plate" aria-live="polite">
         <span class="plate-title" data-plate-title>{{ (index $featured 0).Title }}</span>
         <span class="plate-lead" aria-hidden="true"></span>
-        <span class="plate-medium">Watercolor</span>
+        <span class="plate-medium" data-plate-medium>{{ partial "medium-short.html" (index $featured 0) }}</span>
         <span class="plate-lead" aria-hidden="true"></span>
         <span class="plate-size" data-plate-size>{{ (index $featured 0).Params.size }}</span>
       </p>

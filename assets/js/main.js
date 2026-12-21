@@ -20,6 +20,7 @@ if (stage) {
   const slides = $$('.hero-slide', stage);
   const title = $('[data-plate-title]');
   const size = $('[data-plate-size]');
+  const medium = $('[data-plate-medium]');
   const plate = $('.hero-plate');
   let i = 0;
   const show = (n) => {
@@ -27,11 +28,12 @@ if (stage) {
     i = (n + slides.length) % slides.length;
     const s = slides[i];
     s.classList.add('is-on');
-    const [t, z] = s.dataset.plate.split('|');
+    const [t, z, m] = s.dataset.plate.split('|');
     plate.classList.add('fade');
     setTimeout(() => {
       title.textContent = t;
       size.textContent = z.replace(/\s*in$/, '');
+      if (medium && m) medium.textContent = m;
       plate.classList.remove('fade');
     }, 500);
   };

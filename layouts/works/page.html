@@ -7,7 +7,7 @@
     {{- $show := .Process "fit 1800x1500 webp q84" }}
     {{- $full := .Process "fit 2600x2200 webp q86" }}
     <a class="mat" href="{{ $full.RelPermalink }}" data-zoom data-title="{{ $.Title }}" data-meta="{{ with $.Params.year }}{{ . }} · {{ end }}{{ $.Params.medium }}{{ with $.Params.size }} · {{ . }}{{ end }}">
-      <img src="{{ $show.RelPermalink }}" width="{{ $show.Width }}" height="{{ $show.Height }}" alt="{{ $.Title }}, a {{ lower ($.Params.medium | default "watercolor") }} by LaVere Hutchings{{ with $.Params.description }}. {{ . }}{{ end }}" fetchpriority="high">
+      <img src="{{ $show.RelPermalink }}" width="{{ $show.Width }}" height="{{ $show.Height }}" alt="{{ $.Title }}, {{ lower ($.Params.medium | default "watercolor") }}, by LaVere Hutchings{{ with $.Params.description }}. {{ . }}{{ end }}" fetchpriority="high">
     </a>
     {{- end }}
     {{ partial "plate.html" . }}

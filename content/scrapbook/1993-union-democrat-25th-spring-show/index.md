@@ -25,7 +25,7 @@ The scene depicts a woman with umbrella walking along a sidewalk next to a row o
 
 The piece is among Hutchings' favorites. "This one, I think, of all, its the highest quality," he said.
 
-"Rainy Morning" and another recent Hutchings work, "Street Lights," a rainy rendering of downtown Sonora, also have been juried into State of the Art '93, a show sponsored by the New England Fine Arts Institute at the Boston Museum.
+"Rainy Morning" and another recent Hutchings work, "Street Lights," a rainy rendering of downtown Sonora, also have been juried into State of the Art ’93, a show sponsored by the New England Fine Arts Institute at the Boston Museum.
 
 In addition, Quarto plans to print Hutchings pieces in two more books, "Trees, Foliage and Flowers" and "The Encyclopedia of Acrylic Technique."
 

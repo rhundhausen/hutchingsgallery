@@ -1,6 +1,6 @@
 ---
 title: Wooded River
-medium: Transparent watercolor
+medium: Oil on canvas board
 subjects:
 - The Oil Years
 description: Wooded river landscape, a calm stream winding between dark autumn trees toward a bright hazy light at centre.

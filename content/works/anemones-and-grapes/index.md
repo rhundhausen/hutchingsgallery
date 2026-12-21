@@ -1,7 +1,7 @@
 ---
 title: Anemones and Grapes
 year: 1971
-medium: Transparent watercolor
+medium: Oil on canvas board
 subjects:
 - The Oil Years
 description: Still life of pink and red anemones in a dark green glass bottle vase, with bunches of purple and green grapes and a plum on a table.

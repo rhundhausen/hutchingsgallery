@@ -11,4 +11,4 @@ catalog_id: FB-0027
 weight: 60
 ---
 
-Signature, as read from the photograph: lower centre, ink: LaVere Hutchings N.W.S., preceded by a circled c copyright mark and '79.
+Signature, as read from the photograph: lower centre, ink: LaVere Hutchings N.W.S., preceded by a circled c copyright mark and ’79.

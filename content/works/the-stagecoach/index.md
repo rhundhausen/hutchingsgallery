@@ -1,7 +1,7 @@
 ---
 title: The Stagecoach
 year: 1958
-medium: Transparent watercolor
+medium: "Oil on canvas board, palette knife"
 subjects:
 - The Oil Years
 description: A stagecoach pulled by a team of galloping horses across a sagebrush desert, driver and guard on top, with pink-lit mountains under a pale sky.

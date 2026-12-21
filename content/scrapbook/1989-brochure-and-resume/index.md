@@ -42,23 +42,23 @@ LaVere Hutchings was educated in Idaho and Nevada schools, then attended Utah St
 
 ### Art Books
 
-- "Make Your Watercolors Sing" - Northlight Publishing Co. - '86 - 127 pages all color
-- "It's Fun to Paint Old Shacks & Barns" - Foster - '75
-- "It's Fun to Paint Roads & Rivers" - Foster - '80
+- "Make Your Watercolors Sing" - Northlight Publishing Co. - ’86 - 127 pages all color
+- "It's Fun to Paint Old Shacks & Barns" - Foster - ’75
+- "It's Fun to Paint Roads & Rivers" - Foster - ’80
 
 ### Magazine Articles - Featured
 
 - "Palette Talk #39" - "Watercolor-Wet-In-Wet" 1981
-- "Southwest Art" - Jan. '83 - "LaVere Hutchings Paints the Mother Lode"
-- Art West - Mar. '85 - "LaVere Hutchings, A Love Affair"
-- The Artists Magazine - May '86 - "Making Your Watercolors Work"
-- Northlight Magazine - Aug. '86 Critique on "Make Your Watercolors Sing" (cover painting)
-- "The Artists Magazine" not featured, but included, "Six Ways to Unify Your Paintings" - Oct. '86
+- "Southwest Art" - Jan. ’83 - "LaVere Hutchings Paints the Mother Lode"
+- Art West - Mar. ’85 - "LaVere Hutchings, A Love Affair"
+- The Artists Magazine - May ’86 - "Making Your Watercolors Work"
+- Northlight Magazine - Aug. ’86 Critique on "Make Your Watercolors Sing" (cover painting)
+- "The Artists Magazine" not featured, but included, "Six Ways to Unify Your Paintings" - Oct. ’86
 
 ### Book Covers
 
-- Northlight - "Art Competition Handbook" - '86
-- "Stoney Tanner, His Ancestors and Descendants" - '80
+- Northlight - "Art Competition Handbook" - ’86
+- "Stoney Tanner, His Ancestors and Descendants" - ’80
 
 ### Museums
 
@@ -100,7 +100,7 @@ National Watercolor Society, Watercolor USA, Watercolor West, Columbia Green Col
 
 ### Instructor
 
-- Armed Forces Institute, Manila '45-46 - U.S. Army - 800 students
+- Armed Forces Institute, Manila ’45-46 - U.S. Army - 800 students
 - Ricks College Idaho - Art 1967-68
 
 ### Juror

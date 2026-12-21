@@ -12,4 +12,4 @@ catalog_id: FB-0008
 weight: 60
 ---
 
-Signature, as read from the photograph: lower left, brush in dark paint, written on a slant across a grey wash: 'Hutchings' with ''68' and what looks like 'July' after it.
+Signature, as read from the photograph: lower left, brush in dark paint, written on a slant across a grey wash: 'Hutchings' with '’68' and what looks like 'July' after it.
