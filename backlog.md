@@ -7,18 +7,23 @@ biography draft (section "Conflicts in the record and open questions") is kept o
 
 ## To do
 
-- [ ] **Contact form test.** The form is switched on and sends through Resend, using the Worker
-  secrets `RESEND_API_KEY`, `EMAIL_FROM` and `EMAIL_TO`. Send a test message from the live Contact page and check it
-  arrives and that Reply-To is the visitor. If spam gets through the honeypot and timing checks,
-  add Cloudflare Turnstile.
+- [ ] **Content fixes still open.** From the December 2026 review: mark the misprints in the
+  clippings "as printed" once checked against the scans (guarentee, inpeccable, boastul, wth,
+  Phillipines, Pisarro, Heifitz, Montovani, "It think", Hardward, Haywood Veak); then settle the
+  facts that disagree (sign business years, the clippings' date range, the *Art West* issue
+  date, the Pike summers, the 1988 *American Artist* feature, book title forms), merge the
+  duplicate descriptions on seven works, pick one size format, add per-page meta descriptions,
+  make duplicate page titles unique, and add share images (og:image) and a favicon.
+- [ ] **Tools and README after `research/`.** `research/` has been deleted, so the import scripts
+  in `tools/` and `tools/build_scrapbook.py` no longer have their sources, and the README still
+  describes them as runnable. Mark them as one-off history or remove them.
 - [ ] **Scrapbook transcriptions.** Decide: fold them away behind a "Read the transcription" toggle
   (open by default on the three letters that have no images), or drop them and keep the zoomable
-  scans only. Either way, `research/transcripts/` is the only copy of the texts and
-  `tools/build_scrapbook.py` reads them; give them a home before deleting `research/` (check them
-  for addresses and other private details before committing them to this public repo).
+  scans only. The scrapbook pages in `content/scrapbook/` are now the only copy of the texts, so
+  edit them there.
 - [ ] **Awards entry text.** The "Awards, certificates and ephemera" transcription still describes
   14 items, including the "Est. 1968" paste-up and other partial scans that are no longer pictured.
-  Trim it to match the 12 scans left (in the transcript, then rebuild).
+  Trim `content/scrapbook/awards-certificates-and-ephemera/index.md` to match the 12 scans left.
 - [ ] **Web address.** The site is live at https://hutchingsgallery.com/, but `baseURL` in
   `hugo.toml` is still `https://hutchingsgallery.example/`, so share-preview images and any
   absolute links point at the placeholder. Set it.
@@ -34,7 +39,7 @@ biography draft (section "Conflicts in the record and open questions") is kept o
 - [ ] **Letter images.** The 1974 Watercolor West letter, the 1977 NWS welcome letter and the 1989
   NWS *Santa Cruz* letter are transcription only, because their letterheads carry home addresses.
   With the family's photos P1030219, P1030221 and P1030223 (archived with the 2011 box), add
-  copies with the addresses blacked out (`tools/build_scrapbook.py`).
+  copies with the addresses blacked out, as images in those scrapbook pages' folders.
 - [ ] **Business card address.** The "Awards, certificates and ephemera" scrapbook entry quotes his
   1970s business card, with the Whittier home address and phone number. Remove it, to match the
   1974 letter?
@@ -42,8 +47,7 @@ biography draft (section "Conflicts in the record and open questions") is kept o
   2026. The Toronto, Oil Years and Lesson Boards rooms and the lesson board pages still need a look
   on a phone.
 - [ ] **Better photographs.** When retakes of the blurred or glare-hit 2011 photos arrive (see
-  "Pictures wanted"), add their corners to `tools/box2011_corners.json` and rerun
-  `tools/import_box2011.py` for those works.
+  "Pictures wanted"), replace the images in those works' folders under `content/works/`.
 - [ ] **Real titles.** When the family identifies a work with a descriptive title, change its
   title in `tools/box2011_catalog.py` (or the page) and drop `untitled`.
 - [ ] **Copyright and placeholders.** Settle the scrapbook copyright question and replace the
