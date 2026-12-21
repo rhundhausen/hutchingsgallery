@@ -88,16 +88,21 @@ The Contact page posts to `/api/contact`, handled by the Cloudflare Worker in `w
 (every other request is served straight from `public/`). The Worker checks the form, drops
 obvious bots (a hidden field and a too-fast submit) and sends the message through Resend, with
 the visitor's address as Reply-To. The family's address is never in the repo or the page; it
-is a Worker secret. Set these once in the Cloudflare dashboard, or with Wrangler:
+is a Worker secret. Three secrets are required, set in the Cloudflare dashboard (Worker >
+Settings > Variables and Secrets) or with `npx wrangler secret put NAME`:
 
-- `npx wrangler secret put RESEND_API_KEY`: the Resend API key.
-- `npx wrangler secret put CONTACT_TO`: the address messages go to.
-- `CONTACT_FROM` in `wrangler.jsonc`: the sender, which must be on a domain verified in Resend.
+- `RESEND_API_KEY`: the Resend API key.
+- `EMAIL_FROM`: the sender, in `Name <address>` form, on a domain verified in Resend.
+- `EMAIL_TO`: the address messages go to.
 
-Until then, `contactFormLive = false` in `hugo.toml` keeps the form switched off: pressing Send
-shows a "not working yet" notice and nothing is posted. Set it to `true` once the secrets are in.
+No email address is kept in the repo. If a secret is missing or blank, the Worker logs which one
+and answers with a 500 without calling Resend. Subjects start with `[Hutchings Gallery]`.
 
-To try it locally, put both secrets in a `.dev.vars` file (gitignored), run `hugo`, then
+`contactFormLive` in `hugo.toml` switches the form on. Set to `false`, pressing Send shows a
+"not working yet" notice and nothing is posted. Worker logs are in the Cloudflare dashboard
+(observability is on in `wrangler.jsonc`).
+
+To try it locally, put the three secrets in a `.dev.vars` file (gitignored), run `hugo`, then
 `npx wrangler dev`.
 
 ## Before publishing

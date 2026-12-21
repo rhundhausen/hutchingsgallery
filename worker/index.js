@@ -1,11 +1,12 @@
 // Cloudflare Worker for hutchingsgallery: serves the Hugo site from ./public and handles
 // the contact form at POST /api/contact by sending the message through Resend.
 //
-// Settings (Cloudflare dashboard or `wrangler secret put NAME`), never committed:
+// Worker secrets (Cloudflare dashboard or `wrangler secret put NAME`), never committed:
 //   RESEND_API_KEY  the Resend API key
-//   CONTACT_TO      where messages go (kept out of the repo and the page on purpose)
-// Plain vars in wrangler.jsonc:
-//   CONTACT_FROM    the sender, on a domain verified in Resend
+//   EMAIL_FROM      the sender, on a domain verified in Resend, in "Name <address>" form;
+//                   passed to Resend's "from" field unchanged
+//   EMAIL_TO        where messages go
+// No email address belongs in this file or in wrangler.jsonc.
 
 const LIMITS = { name: 120, email: 254, subject: 160, message: 5000 };
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
@@ -25,9 +26,9 @@ export default {
 
 async function handleContact(request, env, url) {
   const wantsJson = (request.headers.get("Accept") || "").includes("application/json");
-  const reply = (ok, error) => {
+  const reply = (ok, error, status = ok ? 200 : 400) => {
     if (wantsJson) {
-      return Response.json(ok ? { ok: true } : { ok: false, error }, { status: ok ? 200 : 400 });
+      return Response.json(ok ? { ok: true } : { ok: false, error }, { status });
     }
     // Without JavaScript the browser posted the form itself: send it back to a page.
     return Response.redirect(new URL(ok ? "/contact/sent/" : "/contact/?error=1", url), 303);
@@ -56,22 +57,34 @@ async function handleContact(request, env, url) {
   const message = field("message");
 
   if (!name || name.length > LIMITS.name) return reply(false, "Please give your name.");
-  if (!EMAIL_RE.test(email) || email.length > LIMITS.email) return reply(false, "Please check your email address.");
+  // The visitor's address becomes Reply-To, so check it before Resend sees it.
+  if (!email) return reply(false, "Please give your email address, so the family can write back.");
+  if (email.length > LIMITS.email || !EMAIL_RE.test(email)) {
+    return reply(false, "That email address does not look right. Please check it and try again.");
+  }
   if (subject.length > LIMITS.subject) return reply(false, "The subject is too long.");
   if (!message || message.length > LIMITS.message) return reply(false, "Please write a message (up to 5,000 characters).");
 
-  if (!env.RESEND_API_KEY || !env.CONTACT_TO || !env.CONTACT_FROM) {
-    return reply(false, "The contact form is not set up yet.");
+  const from = String(env.EMAIL_FROM || "").trim();
+  const to = String(env.EMAIL_TO || "").trim();
+  const missing = [
+    ["RESEND_API_KEY", String(env.RESEND_API_KEY || "").trim()],
+    ["EMAIL_FROM", from],
+    ["EMAIL_TO", to],
+  ].filter(([, v]) => !v).map(([k]) => k);
+  if (missing.length) {
+    console.error(`Contact form: Worker secret missing or blank: ${missing.join(", ")}`);
+    return reply(false, "The message could not be sent. Please try again later.", 500);
   }
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: env.CONTACT_FROM,
-      to: [env.CONTACT_TO],
+      from,
+      to: [to],
       reply_to: email,
-      subject: `LaVere Hutchings website: ${subject || `message from ${name}`}`,
+      subject: `[Hutchings Gallery] ${subject || `Message from ${name}`}`,
       text: `From: ${name} <${email}>\n\n${message}\n\n-- \nSent from the contact page of ${url.host}`,
     }),
   });

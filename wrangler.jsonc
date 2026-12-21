@@ -9,8 +9,11 @@
     // Only the contact form reaches the Worker; every other request is served straight from ./public.
     "run_worker_first": ["/api/*"]
   },
-  "vars": {
-    // Must be on a domain verified in Resend. RESEND_API_KEY and CONTACT_TO are secrets, not set here.
-    "CONTACT_FROM": "LaVere Hutchings website <contact@hutchingsgallery.com>"
+  // The contact form's settings are Worker secrets, set in the Cloudflare dashboard and never
+  // committed: RESEND_API_KEY, EMAIL_FROM and EMAIL_TO (see README, "Contact form").
+
+  // Logs and traces in the Cloudflare dashboard (Workers > hutchingsgallery > Observability).
+  "observability": {
+    "enabled": true
   }
 }

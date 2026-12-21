@@ -11,7 +11,7 @@ ignoreFiles = ["^research/"]
   lifespan = "1918 - 1999"
   # Set to true once the Worker's Resend secrets are in place (see README, "Contact form").
   # While false, the form shows a "not working yet" notice instead of sending.
-  contactFormLive = false
+  contactFormLive = true
 
 [taxonomies]
   subject = "subjects"

@@ -7,14 +7,10 @@ biography draft (section "Conflicts in the record and open questions") is kept o
 
 ## To do
 
-- [ ] **Email for the contact form.** The Contact page is live but switched off: Send shows a "not
-  working yet" notice. To turn it on (details in the README, "Contact form"):
-  1. In Resend, verify the domain `hutchingsgallery.com` (the sender is
-     `contact@hutchingsgallery.com`, set as `CONTACT_FROM` in `wrangler.jsonc`).
-  2. In Cloudflare (Worker > Settings > Variables and Secrets, or `npx wrangler secret put`), add
-     the secrets `RESEND_API_KEY` and `CONTACT_TO` (the family's address; never commit it).
-  3. Set `contactFormLive = true` in `hugo.toml`, deploy, and send a test message.
-  4. If spam gets through the honeypot and timing checks, add Cloudflare Turnstile.
+- [ ] **Contact form test.** The form is switched on and sends through Resend, using the Worker
+  secrets `RESEND_API_KEY`, `EMAIL_FROM` and `EMAIL_TO`. Send a test message from the live Contact page and check it
+  arrives and that Reply-To is the visitor. If spam gets through the honeypot and timing checks,
+  add Cloudflare Turnstile.
 - [ ] **Scrapbook transcriptions.** Decide: fold them away behind a "Read the transcription" toggle
   (open by default on the three letters that have no images), or drop them and keep the zoomable
   scans only. Either way, `research/transcripts/` is the only copy of the texts and
