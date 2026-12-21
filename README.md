@@ -93,7 +93,8 @@ Settings > Variables and Secrets) or with `npx wrangler secret put NAME`:
 
 - `RESEND_API_KEY`: the Resend API key.
 - `EMAIL_FROM`: the sender, in `Name <address>` form, on a domain verified in Resend.
-- `EMAIL_TO`: the address messages go to.
+- `EMAIL_TO`: where messages go: one address, or a comma-separated list for several recipients
+  (spaces around the commas are fine). Every address must be valid, or nothing is sent.
 
 No email address is kept in the repo. If a secret is missing or blank, the Worker logs which one
 and answers with a 500 without calling Resend. Subjects start with `[Hutchings Gallery]`.

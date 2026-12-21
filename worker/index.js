@@ -5,7 +5,7 @@
 //   RESEND_API_KEY  the Resend API key
 //   EMAIL_FROM      the sender, on a domain verified in Resend, in "Name <address>" form;
 //                   passed to Resend's "from" field unchanged
-//   EMAIL_TO        where messages go
+//   EMAIL_TO        where messages go: one address, or several separated by commas
 // No email address belongs in this file or in wrangler.jsonc.
 
 const LIMITS = { name: 120, email: 254, subject: 160, message: 5000 };
@@ -66,14 +66,20 @@ async function handleContact(request, env, url) {
   if (!message || message.length > LIMITS.message) return reply(false, "Please write a message (up to 5,000 characters).");
 
   const from = String(env.EMAIL_FROM || "").trim();
-  const to = String(env.EMAIL_TO || "").trim();
+  const to = String(env.EMAIL_TO || "").split(",").map((a) => a.trim()).filter(Boolean);
   const missing = [
     ["RESEND_API_KEY", String(env.RESEND_API_KEY || "").trim()],
     ["EMAIL_FROM", from],
-    ["EMAIL_TO", to],
+    ["EMAIL_TO", to.length ? "set" : ""],
   ].filter(([, v]) => !v).map(([k]) => k);
   if (missing.length) {
     console.error(`Contact form: Worker secret missing or blank: ${missing.join(", ")}`);
+    return reply(false, "The message could not be sent. Please try again later.", 500);
+  }
+  // Log only the positions of bad entries, not the addresses themselves.
+  const badTo = to.map((a, i) => (EMAIL_RE.test(a) && a.length <= LIMITS.email ? 0 : i + 1)).filter(Boolean);
+  if (badTo.length) {
+    console.error(`Contact form: Worker secret EMAIL_TO has an invalid address at position ${badTo.join(", ")} of ${to.length}`);
     return reply(false, "The message could not be sent. Please try again later.", 500);
   }
 
@@ -82,7 +88,7 @@ async function handleContact(request, env, url) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from,
-      to: [to],
+      to,
       reply_to: email,
       subject: `[Hutchings Gallery] ${subject || `Message from ${name}`}`,
       text: `From: ${name} <${email}>\n\n${message}\n\n-- \nSent from the contact page of ${url.host}`,
