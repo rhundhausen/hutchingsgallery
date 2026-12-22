@@ -6,9 +6,13 @@
 //   EMAIL_FROM      the sender, on a domain verified in Resend, in "Name <address>" form;
 //                   passed to Resend's "from" field unchanged
 //   EMAIL_TO        where messages go: one address, or several separated by commas
+//   TURNSTILE_SECRET_KEY  the Cloudflare Turnstile secret; the site key is in hugo.toml
 // No email address belongs in this file or in wrangler.jsonc.
 
 const LIMITS = { name: 120, email: 254, subject: 160, message: 5000 };
+// A link in the subject or message: http(s)://, www., or a bare domain such as example.com/x.
+const URL_RE = /https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(?:com|net|org|info|biz|ru|cn|xyz|top|io|co|online|site|shop|click|link|app|me|us|uk)\b/i;
+const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 
 export default {
@@ -71,6 +75,7 @@ async function handleContact(request, env, url) {
     ["RESEND_API_KEY", String(env.RESEND_API_KEY || "").trim()],
     ["EMAIL_FROM", from],
     ["EMAIL_TO", to.length ? "set" : ""],
+    ["TURNSTILE_SECRET_KEY", String(env.TURNSTILE_SECRET_KEY || "").trim()],
   ].filter(([, v]) => !v).map(([k]) => k);
   if (missing.length) {
     console.error(`Contact form: Worker secret missing or blank: ${missing.join(", ")}`);
@@ -83,6 +88,31 @@ async function handleContact(request, env, url) {
     return reply(false, "The message could not be sent. Please try again later.", 500);
   }
 
+  // Cloudflare Turnstile: the widget on the page adds a one-time token; check it before sending.
+  const token = field("cf-turnstile-response");
+  if (!token) {
+    return reply(false, "Please complete the \"not a robot\" check above the Send button, then send again.");
+  }
+  let verdict;
+  try {
+    const body = new FormData();
+    body.set("secret", String(env.TURNSTILE_SECRET_KEY).trim());
+    body.set("response", token);
+    const ip = request.headers.get("CF-Connecting-IP");
+    if (ip) body.set("remoteip", ip);
+    verdict = await (await fetch(SITEVERIFY, { method: "POST", body })).json();
+  } catch (e) {
+    console.error("Turnstile siteverify failed", String(e));
+    return reply(false, "The \"not a robot\" check could not be completed. Please try again in a minute.", 500);
+  }
+  if (!verdict || verdict.success !== true) {
+    console.error("Turnstile rejected", JSON.stringify(verdict && verdict["error-codes"]));
+    return reply(false, "The \"not a robot\" check did not go through. Please try it again, then send.");
+  }
+
+  // Links are a common sign of spam: still send, but flag the subject.
+  const flag = URL_RE.test(`${subject}\n${message}`) ? "[Possible spam] " : "";
+
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
@@ -90,7 +120,7 @@ async function handleContact(request, env, url) {
       from,
       to,
       reply_to: email,
-      subject: `[Hutchings Gallery] ${subject || `Message from ${name}`}`,
+      subject: `[Hutchings Gallery] ${flag}${subject || `Message from ${name}`}`,
       text: `From: ${name} <${email}>\n\n${message}\n\n-- \nSent from the contact page of ${url.host}`,
     }),
   });

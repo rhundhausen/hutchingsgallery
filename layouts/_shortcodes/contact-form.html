@@ -11,6 +11,11 @@
   {{- /* For bots: people never see this field. */}}
   <label class="cf-trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
   <input type="hidden" name="t" value="">
+  {{- with site.Params.turnstileSiteKey }}
+  {{- /* Cloudflare Turnstile: main.js loads the script and renders the check here. */}}
+  <div class="cf-turnstile" data-cf-turnstile data-sitekey="{{ . }}"></div>
+  <noscript><p class="cf-error">This form needs JavaScript, to check that you are not a robot. Please turn JavaScript on and reload the page.</p></noscript>
+  {{- end }}
   <p class="cf-actions"><button class="btn" type="submit">Send to the family</button></p>
 </form>
 <div class="cf-sent" data-cf-sent hidden tabindex="-1">

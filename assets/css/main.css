@@ -688,6 +688,7 @@ hr { border: 0; height: 1px; background: var(--rule); margin: 3rem 0; }
 @media (max-width: 600px) { .cf-row { grid-template-columns: 1fr; } }
 .cf-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .cf-actions { margin: 0; }
+.cf-turnstile:empty { display: none; }
 .contact-form button:disabled { opacity: .6; cursor: progress; }
 .cf-error { margin: 0; color: var(--alizarin); font-size: .95em; }
 .cf-sent { margin: 2.2rem 0 1rem; padding: clamp(1.2rem, 4vw, 2rem); background: var(--mat); box-shadow: var(--shadow-mat); text-align: center; }

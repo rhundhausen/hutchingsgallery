@@ -86,25 +86,34 @@ Python 3 with Pillow, PyMuPDF, PyYAML, NumPy and OpenCV
 
 The Contact page posts to `/api/contact`, handled by the Cloudflare Worker in `worker/index.js`
 (every other request is served straight from `public/`). The Worker checks the form, drops
-obvious bots (a hidden field and a too-fast submit) and sends the message through Resend, with
-the visitor's address as Reply-To. The family's address is never in the repo or the page; it
-is a Worker secret. Three secrets are required, set in the Cloudflare dashboard (Worker >
-Settings > Variables and Secrets) or with `npx wrangler secret put NAME`:
+obvious bots (a hidden field, a too-fast submit and posts from other sites), verifies the
+Cloudflare Turnstile token with Turnstile's siteverify endpoint, and sends the message through
+Resend, with the visitor's address as Reply-To. A message whose subject or body contains a link
+is still sent, with `[Possible spam]` after the `[Hutchings Gallery]` subject prefix.
+
+The family's address is never in the repo or the page. Four secrets are required, set in the
+Cloudflare dashboard (Worker > Settings > Variables and Secrets) or with
+`npx wrangler secret put NAME`:
 
 - `RESEND_API_KEY`: the Resend API key.
 - `EMAIL_FROM`: the sender, in `Name <address>` form, on a domain verified in Resend.
 - `EMAIL_TO`: where messages go: one address, or a comma-separated list for several recipients
   (spaces around the commas are fine). Every address must be valid, or nothing is sent.
+- `TURNSTILE_SECRET_KEY`: the Cloudflare Turnstile secret key. The matching site key, which is
+  public, is `turnstileSiteKey` in `hugo.toml`.
 
-No email address is kept in the repo. If a secret is missing or blank, the Worker logs which one
-and answers with a 500 without calling Resend. Subjects start with `[Hutchings Gallery]`.
+If a secret is missing or blank, the Worker logs which one and answers with a 500 without
+calling Resend.
+
+Turnstile needs JavaScript. With JavaScript off, the form says so instead of sending; if the
+Turnstile script is blocked or fails to load, the form explains that too.
 
 `contactFormLive` in `hugo.toml` switches the form on. Set to `false`, pressing Send shows a
 "not working yet" notice and nothing is posted. Worker logs are in the Cloudflare dashboard
 (observability is on in `wrangler.jsonc`).
 
-To try it locally, put the three secrets in a `.dev.vars` file (gitignored), run `hugo`, then
-`npx wrangler dev`.
+To try it locally, put the four secrets in a `.dev.vars` file (gitignored), run `hugo`, then
+`npx wrangler dev`. Turnstile's test keys (in its docs) always pass, for local use.
 
 ## Before publishing
 

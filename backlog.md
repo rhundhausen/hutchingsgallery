@@ -7,6 +7,11 @@ biography draft (section "Conflicts in the record and open questions") is kept o
 
 ## To do
 
+- [ ] **Contact form spam check.** Turnstile and the link rule went in in December 2026. Set the
+  `TURNSTILE_SECRET_KEY` Worker secret before deploying (without it every message fails with a
+  500), add the site's hostname to the Turnstile widget in the Cloudflare dashboard, then send a
+  test message, one with a link (subject should carry `[Possible spam]`), and watch whether spam
+  still gets through.
 - [ ] **Content fixes still open.** From the December 2026 review: mark the misprints in the
   clippings "as printed" once checked against the scans (guarentee, inpeccable, boastul, wth,
   Phillipines, Pisarro, Heifitz, Montovani, "It think", Hardward, Haywood Veak); then settle the

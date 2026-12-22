@@ -12,6 +12,9 @@ ignoreFiles = ["^research/"]
   # Set to true once the Worker's Resend secrets are in place (see README, "Contact form").
   # While false, the form shows a "not working yet" notice instead of sending.
   contactFormLive = true
+  # Cloudflare Turnstile site key for the contact form (public by design; the secret key is the
+  # Worker secret TURNSTILE_SECRET_KEY).
+  turnstileSiteKey = "0x4AAAAAAG7bGZcyrPw-USFT"
 
 [taxonomies]
   subject = "subjects"

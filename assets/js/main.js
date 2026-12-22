@@ -163,9 +163,42 @@ if (cform) {
       $('[data-cf-dialog]').showModal();
     });
   }
+  // Cloudflare Turnstile ("not a robot" check). The script is loaded here, after the callback
+  // exists; if it is blocked or never loads, the visitor is told why the form cannot send.
+  const ts = !cform.hasAttribute('data-cf-off') && $('[data-cf-turnstile]', cform);
+  let tsWidget = null;
+  const tsFail = (msg) => {
+    err.textContent = msg || 'The "not a robot" check could not load, so the form cannot send. Please allow challenges.cloudflare.com (some ad or privacy blockers stop it) and reload the page.';
+    err.hidden = false;
+  };
+  const tsToken = () => (ts ? (cform.elements['cf-turnstile-response'] || {}).value || '' : 'none');
+  const tsReset = () => { if (tsWidget !== null && window.turnstile) window.turnstile.reset(tsWidget); };
+  if (ts) {
+    window.hgTurnstileReady = () => {
+      tsWidget = window.turnstile.render(ts, {
+        sitekey: ts.dataset.sitekey,
+        theme: 'light',
+        'error-callback': () => { tsFail('The "not a robot" check ran into a problem. Please reload the page and try again.'); return true; },
+        'expired-callback': () => tsReset(),
+      });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=hgTurnstileReady';
+    s.async = true;
+    s.onerror = () => tsFail();
+    document.head.append(s);
+    setTimeout(() => { if (!window.turnstile) tsFail(); }, 15000);
+  }
+
   cform.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = $('button[type=submit]', cform);
+    if (!tsToken()) {
+      if (!window.turnstile) return tsFail();
+      err.textContent = 'Please wait a moment for the "not a robot" check to finish (or tick its box), then send again.';
+      err.hidden = false;
+      return;
+    }
     btn.disabled = true;
     err.hidden = true;
     try {
@@ -180,6 +213,7 @@ if (cform) {
       err.textContent = x.message && x.message !== 'failed' && !x.message.startsWith('Failed')
         ? x.message : 'Sorry, the message could not be sent. Please try again later.';
       err.hidden = false;
+      tsReset(); // a Turnstile token works only once
     } finally {
       btn.disabled = false;
     }
